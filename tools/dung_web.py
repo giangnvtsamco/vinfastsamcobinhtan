@@ -114,7 +114,7 @@ def main():
     dl = {'@context': 'https://schema.org', '@type': 'AutoDealer', 'name': ten_dl, 'url': MIEN + '/', 'telephone': '+84' + c['sdt'][1:],
           'brand': {'@type': 'Brand', 'name': 'VinFast'}, 'image': MIEN + '/assets/og/vf3.jpg',
           'sameAs': ['https://www.facebook.com/profile.php?id=61584839976958', 'https://www.instagram.com/vinfastsamco', 'https://www.threads.com/@vinfastsamco', 'https://www.tiktok.com/@vinfastsamco', 'https://www.youtube.com/@vinfastsamcovietnam'],
-          'address': {'@type': 'PostalAddress', 'streetAddress': '1135 Quốc Lộ 1A', 'addressLocality': 'Bình Tân', 'addressRegion': 'TP. Hồ Chí Minh', 'addressCountry': 'VN'}}
+          'address': {'@type': 'PostalAddress', 'streetAddress': '1135 Quốc lộ 1A, Phường Tân Tạo', 'addressLocality': 'TP. Hồ Chí Minh', 'addressRegion': 'TP. Hồ Chí Minh', 'addressCountry': 'VN'}}
 
     def trang(duong, tieu, mota, noidung, og='vf3', ld=None, robots='index,follow', canon=None, tep=None):
         s = khung

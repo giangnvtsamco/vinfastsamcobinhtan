@@ -4,7 +4,7 @@ let XE=MD.xe,MAU=MD.mau,GOI=MD.goi,BAI=MD.bai;
 let SDT=MD.cauhinh.sdt,SDT_HIEN=MD.cauhinh.sdtHien,DIACHI=MD.cauhinh.diachi,DIACHI_EN=MD.cauhinh.diachiEn,TRA_MIN=MD.cauhinh.traMin;
 /* Kênh của đại lý. Đổi link ở đây là mọi nút đổi theo. */
 const KENH={fb:'https://www.facebook.com/profile.php?id=61584839976958',mess:'https://m.me/888801157651903',ig:'https://www.instagram.com/vinfastsamco',th:'https://www.threads.com/@vinfastsamco',tt:'https://www.tiktok.com/@vinfastsamco',yt:'https://www.youtube.com/@vinfastsamcovietnam'};
-const MAP='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('1135 Quốc lộ 1A, Tân Tạo, Bình Tân, TP. Hồ Chí Minh');
+const MAP='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('1135 Quốc lộ 1A, Tân Tạo, TP. Hồ Chí Minh');
 /* Gộp dữ liệu từ Sheet vào dữ liệu mặc định. Thiếu gì thì giữ mặc định, nên web không bao giờ trống. */
 function gop(d){
   if(!d||!Array.isArray(d.xe)) return;
