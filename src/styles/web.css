@@ -139,6 +139,9 @@ summary{cursor:pointer;font-size:13px;font-weight:700;padding:8px 0}
 /* Nút ghim điện thoại */
 .ghim{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .ghim a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:99px;color:#fff;font-weight:800;font-size:15px}
+.ghim a{gap:7px}
+.ghim svg{flex:none;width:22px;height:22px}
+.ghim .z svg{width:27px}
 .ghim .g{background:#17a300}
 .ghim .z{background:#0068ff}
 .ghim .m{background:#0a7cff}
@@ -242,7 +245,7 @@ h1.tieu,h2.tieu{font-weight:800;font-size:clamp(20px,4.6vw,26px);text-align:cent
 .chan p{margin:4px 0}
 .chan a.so{color:var(--ink);font-weight:700}
 .chan .mxh{display:flex;justify-content:center;gap:10px;margin:14px 0}
-.chan .mxh a{width:34px;height:34px;border-radius:50%;transition:transform .15s}
+.chan .mxh a{width:34px;height:34px;border-radius:50%;transition:transform .15s;box-shadow:0 0 0 1px var(--line)}
 .chan .mxh a:hover{transform:scale(1.1)}
 .chan .mxh svg{display:block;width:100%;height:100%}
 .chan .nho2{font-size:12px;color:var(--faint)}
@@ -293,3 +296,4 @@ h1.samco{margin:0}
 .noiDk select{min-height:38px;border:1px solid var(--line);border-radius:99px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
 .ts td:last-child{white-space:normal;max-width:62%}
 .nho.canh{color:var(--tam)}
+@media(max-width:370px){.ghim{gap:6px;padding-left:8px;padding-right:8px}.ghim a{gap:5px;font-size:14px}}

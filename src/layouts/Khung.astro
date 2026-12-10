@@ -11,7 +11,7 @@ import '../styles/web.css';
 import { TEN, MIEN, KENH, PIXEL_ID } from '../cauhinh';
 import { layDuLieu } from '../lib/du-lieu';
 import { u } from '../lib/tinh';
-import { IC } from '../lib/icon';
+import { IC, GL } from '../lib/icon';
 
 interface Props {
   tieu: string;        // tiêu đề trang (thẻ title)
@@ -74,9 +74,9 @@ const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
 </div></footer>
 
 <div class="ghim">
-  <a class="g" href={`tel:${c.sdt}`} data-su-kien="Contact">Gọi ngay</a>
-  <a class="z" href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact">Zalo</a>
-  <a class="m" href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact">Nhắn tin</a>
+  <a class="g" href={`tel:${c.sdt}`} data-su-kien="Contact"><Fragment set:html={GL.goi} />Gọi ngay</a>
+  <a class="z" href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact"><Fragment set:html={GL.zalo} />Zalo</a>
+  <a class="m" href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact"><Fragment set:html={GL.mess} />Nhắn tin</a>
 </div>
 <div class="noi" role="group" aria-label="Liên hệ nhanh">
   <a class="noi-goi" href={`tel:${c.sdt}`} data-su-kien="Contact" aria-label={`Gọi ${c.sdtHien}`}><span class="nhan">{c.sdtHien}</span><span class="vong" set:html={IC.goi} /></a>
