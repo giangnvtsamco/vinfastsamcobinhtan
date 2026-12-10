@@ -11,7 +11,11 @@ a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
 
-/* Menu */
+/* Menu: đứng yên ở trên khi cuộn, nền mờ trong suốt */
+html{scroll-padding-top:72px}
+.top{position:sticky;top:0;z-index:8;background:var(--bg);transition:box-shadow .2s}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.top{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}}
+.top.cuon{box-shadow:0 1px 0 var(--line),0 8px 20px rgba(0,0,0,.07)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-height:58px;padding-top:8px;padding-bottom:8px}
 .top nav{display:flex;gap:2px}
 .top nav a{padding:8px 9px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--muted);border-radius:99px}
@@ -21,6 +25,8 @@ button,input,select{font:inherit;color:inherit}
 .che button{display:flex;align-items:center;justify-content:center;width:32px;height:30px;padding:0;background:none;border:0;border-radius:99px;color:var(--muted);cursor:pointer}
 .che button.on{background:var(--pill);color:var(--pill-ink)}
 .che svg{width:16px;height:16px}
+/* Điện thoại: gọn lại để menu và nút sáng/tối nằm trên 1 hàng */
+@media(max-width:420px){.top nav a{padding:8px 6px}.che button{width:26px}}
 .lang{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:99px;min-height:36px;padding:0 11px;font-size:12px;font-weight:700;cursor:pointer}
 .lang svg{width:17px;height:17px}
 
@@ -296,3 +302,14 @@ h1.samco{margin:0}
 .ts td:last-child{white-space:normal;max-width:62%}
 .nho.canh{color:var(--tam)}
 @media(max-width:370px){.ghim{gap:6px;padding-left:8px;padding-right:8px}.ghim a{gap:5px;font-size:14px}}
+
+/* Chuyển trang mượt (trình duyệt hỗ trợ: Chrome, Edge, Safari iPhone 18.2+): đầu trang và nút liên hệ đứng yên, nội dung mờ dần sang trang mới */
+@view-transition{navigation:auto}
+.top{view-transition-name:dau-trang}
+.ghim{view-transition-name:thanh-goi}
+.noi{view-transition-name:nut-noi}
+::view-transition-old(root){animation:.16s ease-out both vt-ra}
+::view-transition-new(root){animation:.3s cubic-bezier(.2,.8,.2,1) both vt-vao}
+@keyframes vt-ra{to{opacity:0}}
+@keyframes vt-vao{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

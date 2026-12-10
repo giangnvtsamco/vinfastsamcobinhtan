@@ -18,6 +18,12 @@ document.getElementById('che')?.addEventListener('click', (e) => {
   try { localStorage.setItem('samco-che', che); } catch (err) {}
 });
 
+// Đầu trang đứng yên khi cuộn: có viền mờ khi đã cuộn xuống
+const dau = document.getElementById('dau');
+const viTri = () => dau?.classList.toggle('cuon', scrollY > 4);
+addEventListener('scroll', viTri, { passive: true });
+viTri();
+
 // Xe hiện dần khi cuộn tới, rung nhẹ khi chạm
 const coAnim = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.toggle('anim', coAnim);

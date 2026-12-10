@@ -47,13 +47,15 @@ const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href={u('/assets/favicon.png')} type="image/png"><link rel="icon" href={u('/assets/icon-192.png')} type="image/png" sizes="192x192"><link rel="apple-touch-icon" href={u('/assets/apple-touch-icon.png')}>
 <meta name="theme-color" content="#ffffff">
-<script is:inline>try{var c=localStorage.getItem('samco-che');if(c!=='light'&&c!=='dark')c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',c)}catch(e){}</script>
+<script is:inline>try{var c=localStorage.getItem('samco-che');if(c!=='light'&&c!=='dark')c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',c)}catch(e){}
+// Bật hiệu ứng xe ngay từ đầu để xe không hiện rồi tắt rồi hiện lại (nháy) khi mở trang
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
 {ldDs.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 {PIXEL_ID && <script is:inline define:vars={{ PIXEL_ID }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView');</script>}
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <nav>{menu.map(([h, t, k]) => <a href={u(h)} class={k === muc ? 'on' : ''} aria-current={k === muc ? 'page' : undefined}>{t}</a>)}</nav>
+<header class="top" id="dau"><div class="wrap">
+  <nav>{menu.map(([h, t, k]) => <a href={u(h)} class={k === muc ? 'on' : ''} aria-current={k === muc ? 'page' : undefined} data-astro-prefetch="viewport">{t}</a>)}</nav>
   <div class="tools">
     <div class="che" id="che" role="group" aria-label="Giao diện">
       <button type="button" data-che="light" title="Sáng" aria-label="Sáng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></button>
