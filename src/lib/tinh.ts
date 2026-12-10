@@ -39,7 +39,7 @@ export function bangGia(x: Xe, i: number, c: Phi, tinh = KV1[0]) {
   <tr><td>Phí bảo trì đường bộ (1 năm)</td><td>${tien(c.duongBo)}</td></tr>
   <tr><td>Bảo hiểm dân sự (1 năm)</td><td>${tien(tnds)}</td></tr>
   <tr class="t"><td>${x.mienTruocBa ? 'Tổng lăn bánh tạm tính' : 'Tổng tạm tính, chưa gồm trước bạ'}</td><td>${tien(tong)}</td></tr></table>
-  <p class="nho">Đơn vị: đồng. Tạm tính theo dự toán lăn bánh của VinFast, chưa gồm bảo hiểm thân vỏ và phí dịch vụ đăng ký (nếu có). Ưu đãi theo chương trình từng tháng, vui lòng liên hệ để nhận báo giá chính xác.</p>`;
+  <p class="nho">Đơn vị: đồng. Phí tạm tính theo dự toán lăn bánh của VinFast; bảo hiểm dân sự theo Nghị định 67/2023 cho xe không kinh doanh vận tải. Chưa gồm bảo hiểm thân vỏ và phí dịch vụ đăng ký (nếu có). Ưu đãi theo chương trình từng tháng, vui lòng liên hệ để nhận báo giá chính xác.</p>`;
 }
 
 /* Thông số chính theo trang VinFast (src/du-lieu/thong-so.json). */
