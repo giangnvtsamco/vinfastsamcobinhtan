@@ -11,7 +11,7 @@ import '../styles/web.css';
 import { TEN, MIEN, KENH, PIXEL_ID } from '../cauhinh';
 import { layDuLieu } from '../lib/du-lieu';
 import { u } from '../lib/tinh';
-import { IC, GL } from '../lib/icon';
+import { IC, ICN, GL } from '../lib/icon';
 
 interface Props {
   tieu: string;        // tiêu đề trang (thẻ title)
@@ -79,9 +79,9 @@ const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
   <a class="m" href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact"><Fragment set:html={GL.mess} />Nhắn tin</a>
 </div>
 <div class="noi" role="group" aria-label="Liên hệ nhanh">
-  <a class="noi-goi" href={`tel:${c.sdt}`} data-su-kien="Contact" aria-label={`Gọi ${c.sdtHien}`}><span class="nhan">{c.sdtHien}</span><span class="vong" set:html={IC.goi} /></a>
-  <a href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Zalo"><span class="nhan">Chat Zalo</span><span class="vong" set:html={IC.zalo} /></a>
-  <a href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Messenger"><span class="nhan">Nhắn Messenger</span><span class="vong" set:html={IC.mess} /></a>
+  <a class="noi-goi" href={`tel:${c.sdt}`} data-su-kien="Contact" aria-label={`Gọi ${c.sdtHien}`}><span class="nhan">{c.sdtHien}</span><span class="vong" set:html={ICN.goi} /></a>
+  <a href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Zalo"><span class="nhan">Chat Zalo</span><span class="vong" set:html={ICN.zalo} /></a>
+  <a href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Messenger"><span class="nhan">Nhắn Messenger</span><span class="vong" set:html={ICN.mess} /></a>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
