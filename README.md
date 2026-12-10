@@ -1,30 +1,22 @@
 # Website VinFast SAMCO
 
-Địa chỉ: https://vinfastsamcobinhtan.com
+https://vinfastsamcobinhtan.com · Astro (trang tĩnh) trên GitHub Pages → Apps Script (API) → Google Sheet.
 
-Giao diện (GitHub Pages) → Apps Script (API) → Google Sheet "Website VinFast SAMCO Bình Tân".
-
-## Sửa nội dung hằng ngày
-Sửa trên Sheet, web đổi sau vài giây, không cần đụng code.
-- Giá, ưu đãi: `PHIEN_BAN`. Ngừng bán một bản: `Hiện web` = Không.
-- Gói vay: `GOI_VAY`, mỗi gói một dòng.
-- Tin tức: `TIN_TUC`, đổi `Trạng thái` thành `Đã đăng`. Trang riêng cho Google được tạo trong vòng 6 giờ.
-- Đăng ký của khách: `DANG_KY`. Sheet này không được chia sẻ công khai.
-
-Cách viết nội dung bài: cách một dòng trống để sang đoạn mới.
-- Bảng: mỗi dòng dạng `Tên | Giá trị`, dòng tổng thêm `= ` ở đầu.
-- Ghi chú nhỏ: bắt đầu bằng `~ `.
-- Link: `[chữ hiện](/vf3/)`.
+## Chạy thử trên máy
+```
+npm install
+npm run dev      # xem ở http://localhost:4321
+npm run build    # dựng ra thư mục dist/
+```
 
 ## Cấu trúc
-- `assets/`: giao diện, ảnh xe, `cauhinh.js` chứa link API.
-- `du-lieu/mac-dinh.json`: dữ liệu dự phòng khi không gọi được Sheet.
-- `nguon/khung.html`, `tools/dung_web.py`: tạo trang riêng từng xe, từng bài, sitemap.
-- `apps-script/`: `Code.gs` (API), `KhoiTao.gs` (tạo Sheet, chỉ chạy một lần).
-- `.github/workflows/dang-web.yml`: tự đăng web khi có thay đổi và mỗi 6 giờ.
+- `src/cauhinh.ts`: link Apps Script, mã Meta Pixel, link các kênh. Không để khóa bí mật ở đây (repo công khai).
+- `src/du-lieu/mac-dinh.json`: dữ liệu dự phòng khi không gọi được Sheet (xe, phiên bản, màu, gói vay, chính sách).
+- `src/lib/`: đọc dữ liệu (`du-lieu.ts`), hàm tính giá và trả góp dùng chung (`tinh.ts`), dữ liệu cho Google (`seo.ts`).
+- `src/pages/`: các trang. `[duong].astro` tạo trang riêng cho từng xe.
+- `src/scripts/`: phần chạy trên trình duyệt (màu xe, xoay 360, trả góp, biểu mẫu).
+- `public/assets/`: logo, ảnh xe (`xe/<bộ ảnh>/<màu>.webp`), ảnh xoay 360, ảnh chia sẻ (`og/`).
+- `.github/workflows/dang-web.yml`: tự dựng và đăng web khi đẩy code lên main và mỗi giờ (lấy giá mới từ Sheet).
 
 ## Phiên bản
-- v1.0 (05/11/2026): bản đầu tiên, 12 xe, tính trả góp, đăng ký tư vấn và lái thử, tin tức, song ngữ, 3 chế độ sáng tối.
-- v1.1 (09/11/2026): sửa tỉ lệ ảnh xe theo chiều dài thật, thêm xoay 360° cho VF 3 và một số màu VF 6, VF 7, VF 8 Plus, VF 9, gắn link Apps Script.
-- v1.2 (08/12/2026): thêm trang Chính sách quyền riêng tư (/chinh-sach-bao-mat/, song ngữ, nội dung ở `nguon/chinh-sach-bao-mat.json`), link ở cuối biểu mẫu Liên hệ. Cần cho ứng dụng Meta đăng bài Fanpage.
-- v1.3 (10/12/2026): chuyển sang repo `vinfastsamcobinhtan`, thông tin VinFast SAMCO: SĐT/Zalo 0909 003 880, nút Messenger, link Facebook, Instagram, Threads, TikTok, YouTube ở trang Liên hệ, dòng "Lái thử tận nơi, giao xe tại nhà", form ghi cột `Nguồn` (utm/fbclid) để tính chi phí mỗi khách. Apps Script v1.1: Sheet `DANG_KY` cần thêm cột `Nguồn` (sau cột `Màu`).
+- v2.0 (10/12/2026): làm mới toàn bộ bằng Astro, giữ ngôn ngữ thiết kế của bản cũ. Mỗi trang có sẵn nội dung cho Google; biểu mẫu báo giá, trả góp, lái thử đặt ngay trong trang xe; ghi nguồn khách (utm, fbclid); chỗ gắn Meta Pixel.

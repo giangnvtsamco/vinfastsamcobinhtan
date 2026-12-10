@@ -1,0 +1,92 @@
+---
+/* Trang từng xe: màu, xoay 360, bảng giá theo phiên bản, tính trả góp, biểu mẫu báo giá. */
+import Khung from '../layouts/Khung.astro';
+import AnhXe from '../components/AnhXe.astro';
+import NutLienHe from '../components/NutLienHe.astro';
+import FormDangKy from '../components/FormDangKy.astro';
+import { layDuLieu } from '../lib/du-lieu';
+import { duongDan } from '../lib/seo';
+import { MIEN } from '../cauhinh';
+import { u, tien, giaTu, nenMau, bangGia, bangTraGop } from '../lib/tinh';
+
+export async function getStaticPaths() {
+  const d = await layDuLieu();
+  return d.xe.map((x, k) => ({ params: { duong: x.duong }, props: { k } }));
+}
+const d = await layDuLieu();
+const { k } = Astro.props;
+const x = d.xe[k], tr = d.xe[(k + d.xe.length - 1) % d.xe.length], sau = d.xe[(k + 1) % d.xe.length];
+const bo = x.phienBan[0].boAnh, b = d.boAnh[bo];
+const traMin = x.traTruocMin || d.cauHinh.traTruocMin;
+const g = d.goiVay[0];
+const dong3 = x.thuongMai ? 'Tải trên 600 kg, thùng hàng 2.600 lít' : x.ghiChu || 'Hỗ trợ đăng ký các nền tảng công nghệ: Be, Grab';
+// Dữ liệu cho phần tương tác trên trình duyệt: chỉ những gì trang này cần
+const boDung = [...new Set(x.phienBan.map((p) => p.boAnh))];
+const dlXe = { x, boAnh: Object.fromEntries(boDung.map((k) => [k, d.boAnh[k]])), goiVay: d.goiVay, traMin };
+const gia = x.phienBan.map((p) => p.gia);
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Product', name: 'VinFast ' + x.ten, brand: { '@type': 'Brand', name: 'VinFast' },
+    image: `${MIEN}/assets/og/${x.id}.jpg`, description: x.loi, category: 'Ô tô điện',
+    offers: { '@type': 'AggregateOffer', priceCurrency: 'VND', lowPrice: Math.min(...gia), highPrice: Math.max(...gia), offerCount: gia.length,
+      seller: { '@type': 'AutoDealer', name: 'VinFast SAMCO' } },
+  },
+  duongDan([['Trang chủ', '/'], ['Ô tô', '/o-to/'], ['VinFast ' + x.ten, `/${x.duong}/`]]),
+];
+---
+<Khung tieu={`VinFast ${x.ten}: giá lăn bánh, trả góp | VinFast SAMCO Bình Tân`} muc="xe" og={x.id} ld={ld}
+  moTa={`VinFast ${x.ten} ${x.loi.toLowerCase()}. Giá niêm yết từ ${tien(giaTu(x))} đồng. Tính trả góp, ${x.laiThu ? 'đăng ký lái thử tận nơi, ' : ''}nhận báo giá tại VinFast SAMCO Bình Tân, TP.HCM.`}>
+  <div class="wrap">
+    <nav class="ke" aria-label="Xe khác"><a href={u(`/${tr.duong}/`)}>‹ {tr.ten}</a><a href={u('/o-to/')}>Tất cả xe</a><a href={u(`/${sau.duong}/`)}>{sau.ten} ›</a></nav>
+
+    <section class="x1">
+      <div class="trai">
+        <div id="anhBox"><AnhXe bo={bo} b={b} ten={x.ten} chinh /></div>
+        <div id="mauBox">
+          {b.mau.length > 1 && <div class="maus">{b.mau.map((m, i) =>
+            <button type="button" data-mau={i} class={i === 0 ? 'on' : ''} style={`background:${nenMau(m)}`} aria-label={m.ten} title={m.ten} />)}</div>}
+          <p class="mauTen" id="mauTen">{b.mau[0].ten}</p>
+        </div>
+        <div id="b360Box"></div>
+        <h1 class="ten">{x.ten}</h1>
+        <div class="nut">
+          <a class="pill" style={`background:${x.mauNut};color:${x.mauChu}`} href="#dang-ky" data-chon="bao-gia">Nhận báo giá</a>
+          {x.laiThu && <a class="pill vien" href="#dang-ky" data-chon="lai-thu">Lái thử</a>}
+        </div>
+      </div>
+      <div>
+        <h2 class="tieu">Bảng giá</h2>
+        {x.phienBan.length > 1 && <div class="pbs" id="pbs">{x.phienBan.map((p, i) =>
+          <button type="button" data-pb={i} class={i === 0 ? 'on' : ''}>{p.ten}</button>)}</div>}
+        <div id="bangBox" set:html={bangGia(x, 0)} />
+        <ul class="diem">
+          {x.laiThu && <li>Lái thử tận nơi, giao xe tại nhà</li>}
+          <li>Hỗ trợ vay tối đa, trả góp linh hoạt</li>
+          <li>{dong3}</li>
+          <li>Mua từ 50 xe, vui lòng liên hệ</li>
+        </ul>
+        <NutLienHe />
+      </div>
+    </section>
+
+    {g && <section class="tg">
+      <h2 class="tieu" style="margin-bottom:16px">Tính trả góp</h2>
+      {d.goiVay.length > 1 && <div class="seg tuy" id="segGoi">{d.goiVay.map((o, i) =>
+        <button type="button" data-goi={i} class={i === 0 ? 'on' : ''}>Mẫu: {o.ten}</button>)}</div>}
+      <div class="keo"><label for="kTra"><span>Trả trước</span><span id="kTraV">{traMin}%</span></label>
+        <input id="kTra" type="range" min={traMin} max="90" step="1" value={traMin}></div>
+      <div class="keo"><label for="kNam"><span>Thời hạn vay</span><span id="kNamV">{g.soNam} năm</span></label>
+        <input id="kNam" type="range" min="1" max="8" step="1" value={g.soNam}></div>
+      <div id="tgBox" set:html={bangTraGop(x.phienBan[0].gia, traMin, g.soNam, g)} />
+    </section>}
+  </div>
+
+  <section class="wrap khoi" id="dang-ky" style="scroll-margin-top:8px">
+    <div class="dk"><FormDangKy chon={x.id} tieu={`Nhận báo giá VinFast ${x.ten}`} /></div>
+  </section>
+
+  <script type="application/json" id="dlXe" set:html={JSON.stringify(dlXe)} />
+  <script>
+    import '../scripts/xe';
+  </script>
+</Khung>

@@ -1,0 +1,82 @@
+---
+/* Khung chung mọi trang: thẻ cho Google và Facebook, đầu trang, chân trang, thanh nút gọi trên điện thoại. */
+import '../styles/web.css';
+import { TEN, MIEN, KENH, PIXEL_ID } from '../cauhinh';
+import { layDuLieu } from '../lib/du-lieu';
+import { u } from '../lib/tinh';
+import { IC } from '../lib/icon';
+
+interface Props {
+  tieu: string;        // tiêu đề trang (thẻ title)
+  moTa: string;        // mô tả cho Google
+  muc?: 'home' | 'xe' | 'tin' | 'lh' | '';
+  og?: string;         // mã ảnh chia sẻ trong /assets/og/
+  ld?: object | object[];
+  canon?: string;      // đường dẫn chuẩn, mặc định là trang hiện tại
+  robots?: string;
+}
+const { tieu, moTa, muc = '', og = 'vf3', ld, canon } = Astro.props;
+// Bản nháp (đăng dưới thư mục con) thì không cho Google lấy
+const robots = import.meta.env.BASE_URL !== '/' ? 'noindex,nofollow' : (Astro.props.robots ?? 'index,follow');
+const d = await layDuLieu();
+const c = d.cauHinh;
+const duongChuan = MIEN + (canon ?? Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), ''));
+const anhOg = `${MIEN}/assets/og/${og}.jpg`;
+const menu: [string, string, string][] = [['/', 'Trang chủ', 'home'], ['/o-to/', 'Ô tô', 'xe'], ['/tin-tuc/', 'Tin tức', 'tin'], ['/lien-he/', 'Liên hệ', 'lh']];
+const mxh: [keyof typeof KENH, string][] = [['fb', 'Facebook'], ['ig', 'Instagram'], ['th', 'Threads'], ['tt', 'TikTok'], ['yt', 'YouTube']];
+const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
+---
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{tieu}</title>
+<meta name="description" content={moTa}>
+<meta name="robots" content={robots}>
+<link rel="canonical" href={duongChuan}>
+<meta property="og:type" content="website"><meta property="og:site_name" content={TEN}><meta property="og:locale" content="vi_VN">
+<meta property="og:title" content={tieu}><meta property="og:description" content={moTa}><meta property="og:url" content={duongChuan}><meta property="og:image" content={anhOg}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href={u('/assets/favicon.png')} type="image/png"><link rel="apple-touch-icon" href={u('/assets/apple-touch-icon.png')}>
+<meta name="theme-color" content="#ffffff">
+<script is:inline>try{var c=localStorage.getItem('samco-che');if(c!=='light'&&c!=='dark')c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',c)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{ldDs.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+{PIXEL_ID && <script is:inline define:vars={{ PIXEL_ID }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView');</script>}
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <nav>{menu.map(([h, t, k]) => <a href={u(h)} class={k === muc ? 'on' : ''} aria-current={k === muc ? 'page' : undefined}>{t}</a>)}</nav>
+  <div class="tools">
+    <div class="che" id="che" role="group" aria-label="Giao diện">
+      <button type="button" data-che="light" title="Sáng" aria-label="Sáng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></button>
+      <button type="button" data-che="dark" title="Tối" aria-label="Tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+      <button type="button" data-che="auto" title="Tự động" aria-label="Tự động"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</div></header>
+
+<main><slot /></main>
+
+<footer class="chan"><div class="wrap">
+  <b>{TEN}</b>
+  <p>Đại lý ô tô điện VinFast · {c.diaChi}, {c.thanhPho}</p>
+  <p>Điện thoại, Zalo: <a class="so" href={`tel:${c.sdt}`}>{c.sdtHien}</a></p>
+  <div class="mxh">{mxh.map(([k, t]) => <a href={KENH[k]} target="_blank" rel="noopener" aria-label={t} title={t} set:html={IC[k]} />)}</div>
+  <p class="nho2"><a href={u('/chinh-sach-bao-mat/')}>Chính sách quyền riêng tư</a> · © 2026 {TEN}</p>
+</div></footer>
+
+<div class="ghim">
+  <a class="g" href={`tel:${c.sdt}`} data-su-kien="Contact">Gọi ngay</a>
+  <a class="z" href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact">Zalo</a>
+  <a class="m" href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact">Nhắn tin</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  import '../scripts/chung';
+</script>
+</body>
+</html>

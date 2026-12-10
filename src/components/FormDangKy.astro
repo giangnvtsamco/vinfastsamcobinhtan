@@ -1,0 +1,33 @@
+---
+/* Biểu mẫu nhận báo giá / trả góp / lái thử. Gửi về Apps Script, lưu vào Sheet DANG_KY. */
+import { API_URL } from '../cauhinh';
+import { layDuLieu } from '../lib/du-lieu';
+import { u } from '../lib/tinh';
+interface Props { chon?: string; nhuCau?: 'bao-gia' | 'tra-gop' | 'lai-thu'; tieu?: string }
+const d = await layDuLieu();
+const { chon = '', nhuCau = 'bao-gia', tieu = 'Nhận báo giá' } = Astro.props;
+const xeChon = d.xe.find((x) => x.id === chon);
+const laiDuoc = !xeChon || xeChon.laiThu;
+const nc = nhuCau === 'lai-thu' && !laiDuoc ? 'bao-gia' : nhuCau;
+const nut: [string, string][] = [['bao-gia', 'Báo giá'], ['tra-gop', 'Trả góp'], ['lai-thu', 'Lái thử']];
+const homNay = new Date().toISOString().slice(0, 10);
+---
+<form class="form" id="fm" novalidate data-api={API_URL} data-sdt={d.cauHinh.sdt} data-sdt-hien={d.cauHinh.sdtHien}
+  data-lai={JSON.stringify(d.xe.filter((x) => x.laiThu).map((x) => x.id))}>
+  <h3>{tieu}</h3>
+  <p>Để lại số điện thoại, chúng tôi gọi lại tư vấn ngay. Lái thử tận nơi, giao xe tại nhà.</p>
+  <div class="f"><label>Quý khách cần</label>
+    <div class="seg seg3" id="seg">{nut.map(([k, t]) => <button type="button" data-l={k} class={k === nc ? 'on' : ''} disabled={k === 'lai-thu' && !laiDuoc}>{t}</button>)}</div></div>
+  <div class="f"><label for="fT">Họ tên <i>*</i></label><input id="fT" type="text" autocomplete="name" maxlength="80"></div>
+  <div class="f"><label for="fS">Số điện thoại <i>*</i></label><input id="fS" type="tel" inputmode="numeric" autocomplete="tel" maxlength="14"></div>
+  <div class="f"><label for="fX">Dòng xe quan tâm</label><select id="fX">{d.xe.map((x) => <option value={x.id} selected={x.id === chon}>{x.ten}</option>)}</select></div>
+  <div class="f"><label for="fK">Khu vực</label><input id="fK" type="text" placeholder="VD: Bình Tân, TP.HCM" maxlength="60"></div>
+  <div class="f" id="boxNgay" hidden={nc !== 'lai-thu'}><label for="fN">Ngày muốn lái thử</label><input id="fN" type="date" min={homNay}></div>
+  <input class="an-go" id="fW" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="err" id="fErr" role="alert"></p>
+  <button class="nutgui">GỬI</button>
+  <p class="dongy">Khi gửi, Quý khách đồng ý để VinFast SAMCO liên hệ tư vấn. <a class="link" href={u('/chinh-sach-bao-mat/')}>Chính sách quyền riêng tư</a></p>
+</form>
+<script>
+  import '../scripts/form';
+</script>

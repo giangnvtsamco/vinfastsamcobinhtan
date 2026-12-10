@@ -1,0 +1,12 @@
+---
+/* Ảnh xe đặt trong khung tỉ lệ 2:1, chiều rộng theo chiều dài thật của xe để các xe đúng tỉ lệ với nhau. */
+import type { BoAnh } from '../lib/du-lieu';
+import { anh, rong } from '../lib/tinh';
+interface Props { bo: string; b: BoAnh; mi?: number; ten: string; chinh?: boolean }
+const { bo, b, mi = 0, ten, chinh = false } = Astro.props;
+const m = b.mau[mi] ?? b.mau[0];
+---
+<div class="carbox">
+  <img class="car" id={chinh ? 'anhChinh' : undefined} src={anh(bo, m)} alt={`VinFast ${ten} màu ${m.ten.toLowerCase()}`}
+    style={`width:${rong(b, m)}`} loading={chinh ? 'eager' : 'lazy'} decoding="async" fetchpriority={chinh ? 'high' : undefined} />
+</div>

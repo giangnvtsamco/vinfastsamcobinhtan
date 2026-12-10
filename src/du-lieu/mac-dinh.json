@@ -1,0 +1,1277 @@
+{
+ "cauHinh": {
+  "sdt": "0909003880",
+  "sdtHien": "0909 003 880",
+  "diaChi": "1135 Quốc lộ 1A, Phường Tân Tạo",
+  "thanhPho": "TP. Hồ Chí Minh",
+  "traTruocMin": 15
+ },
+ "xe": [
+  {
+   "id": "vf2",
+   "ten": "VF 2",
+   "duong": "vf2",
+   "loi": "Nhỏ gọn, tự do",
+   "mauNut": "#7f9c74",
+   "mauChu": "#fff",
+   "laiThu": false,
+   "traTruocMin": null,
+   "tnds": 520700,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "VF 2",
+     "gia": 188000000,
+     "boAnh": "vf2"
+    }
+   ]
+  },
+  {
+   "id": "vf3",
+   "ten": "VF 3",
+   "duong": "vf3",
+   "loi": "Sáng tạo chất riêng",
+   "mauNut": "#e9c94f",
+   "mauChu": "#111",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 520700,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Eco Tiêu chuẩn 1",
+     "gia": 278000000,
+     "boAnh": "vf3"
+    },
+    {
+     "ten": "Eco Tiêu chuẩn 2",
+     "gia": 285000000,
+     "boAnh": "vf3"
+    },
+    {
+     "ten": "Plus",
+     "gia": 296000000,
+     "boAnh": "vf3"
+    }
+   ]
+  },
+  {
+   "id": "vf5",
+   "ten": "VF 5",
+   "duong": "vf5",
+   "loi": "Xe xanh phong cách",
+   "mauNut": "#6d7178",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 530700,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "VF 5 Mới Green",
+     "gia": 460000000,
+     "boAnh": "vf5moi"
+    },
+    {
+     "ten": "Plus",
+     "gia": 496000000,
+     "boAnh": "vf5"
+    },
+    {
+     "ten": "VF 5 Mới Premium",
+     "gia": 540000000,
+     "boAnh": "vf5moip"
+    }
+   ]
+  },
+  {
+   "id": "vf6",
+   "ten": "VF 6",
+   "duong": "vf6",
+   "loi": "Lái sang sống nhàn",
+   "mauNut": "#8e1f32",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 530700,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Eco Tiêu chuẩn",
+     "gia": 646000000,
+     "boAnh": "vf6"
+    },
+    {
+     "ten": "VF 6 Mới Comfort",
+     "gia": 646000000,
+     "boAnh": "vf6moi"
+    },
+    {
+     "ten": "Eco Nâng cấp",
+     "gia": 650000000,
+     "boAnh": "vf6"
+    },
+    {
+     "ten": "Plus Tiêu chuẩn 2",
+     "gia": 699000000,
+     "boAnh": "vf6"
+    },
+    {
+     "ten": "Plus Tiêu chuẩn 1",
+     "gia": 700000000,
+     "boAnh": "vf6"
+    },
+    {
+     "ten": "Plus Tiêu chuẩn 3",
+     "gia": 704000000,
+     "boAnh": "vf6"
+    },
+    {
+     "ten": "Plus Nâng cấp",
+     "gia": 710000000,
+     "boAnh": "vf6"
+    },
+    {
+     "ten": "VF 6 Mới Premium",
+     "gia": 715000000,
+     "boAnh": "vf6moi"
+    }
+   ]
+  },
+  {
+   "id": "vf7",
+   "ten": "VF 7",
+   "duong": "vf7",
+   "loi": "Sành điệu đột phá",
+   "mauNut": "#55603f",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 530700,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Eco Tiêu chuẩn 2",
+     "gia": 740000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Eco Tiêu chuẩn 1",
+     "gia": 750000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Plus trần thép 1 cầu (TC2)",
+     "gia": 830000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Plus trần thép 1 cầu (TC1)",
+     "gia": 840000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Plus trần kính 1 cầu (TC2)",
+     "gia": 850000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Plus trần kính 1 cầu (TC1)",
+     "gia": 860000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Plus trần thép 2 cầu",
+     "gia": 889000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Plus trần kính 2 cầu",
+     "gia": 909000000,
+     "boAnh": "vf7"
+    },
+    {
+     "ten": "Plus trần thép 2 cầu (TC3)",
+     "gia": 920000000,
+     "boAnh": "vf7"
+    }
+   ]
+  },
+  {
+   "id": "vf8",
+   "ten": "VF 8",
+   "duong": "vf8",
+   "loi": "Sự lựa chọn của người thành đạt",
+   "mauNut": "#12463a",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 530700,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Eco 1 cầu (pin CATL-VN)",
+     "gia": 898000000,
+     "boAnh": "vf8"
+    },
+    {
+     "ten": "Thế hệ mới",
+     "gia": 899000000,
+     "boAnh": "vf8moi"
+    },
+    {
+     "ten": "Eco 2 cầu (pin CATL-VN)",
+     "gia": 910000000,
+     "boAnh": "vf8"
+    },
+    {
+     "ten": "Eco (pin CATL-US)",
+     "gia": 918000000,
+     "boAnh": "vf8"
+    },
+    {
+     "ten": "Plus",
+     "gia": 1079000000,
+     "boAnh": "vf8"
+    }
+   ]
+  },
+  {
+   "id": "vf9",
+   "ten": "VF 9",
+   "duong": "vf9",
+   "loi": "Xanh thượng lưu",
+   "mauNut": "#4f5155",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 841600,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Plus",
+     "gia": 1529000000,
+     "boAnh": "vf9"
+    }
+   ]
+  },
+  {
+   "id": "limo",
+   "ten": "Limo Green",
+   "duong": "limo-green",
+   "loi": "Rộng rãi, tối ưu dịch vụ",
+   "mauNut": "#2f7d4f",
+   "mauChu": "#fff",
+   "laiThu": false,
+   "traTruocMin": null,
+   "tnds": 943400,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Limo Green",
+     "gia": 699000000,
+     "boAnh": "limo"
+    }
+   ]
+  },
+  {
+   "id": "mpv7",
+   "ten": "MPV 7",
+   "duong": "mpv7",
+   "loi": "Trọn vẹn cho gia đình",
+   "mauNut": "#1f3f6e",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 943400,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "VF MPV 7",
+     "gia": 750000000,
+     "boAnh": "mpv7"
+    }
+   ]
+  },
+  {
+   "id": "ecvan",
+   "ten": "EC Van",
+   "duong": "ec-van",
+   "loi": "Chở hàng xanh đô thị",
+   "mauNut": "#6f9160",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": 24,
+   "tnds": 500700,
+   "mienTruocBa": true,
+   "thuongMai": true,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Tiêu chuẩn",
+     "gia": 248000000,
+     "boAnh": "ecvan"
+    },
+    {
+     "ten": "Nâng cao",
+     "gia": 286000000,
+     "boAnh": "ecvan"
+    },
+    {
+     "ten": "Cửa trượt",
+     "gia": 306000000,
+     "boAnh": "ecvan"
+    }
+   ]
+  },
+  {
+   "id": "minio",
+   "ten": "Minio Green",
+   "duong": "minio-green",
+   "loi": "Gọn nhẹ, tối ưu dịch vụ",
+   "mauNut": "#7fae7a",
+   "mauChu": "#fff",
+   "laiThu": true,
+   "traTruocMin": null,
+   "tnds": 520700,
+   "mienTruocBa": true,
+   "thuongMai": false,
+   "ghiChu": "",
+   "phienBan": [
+    {
+     "ten": "Minio Green",
+     "gia": 188000000,
+     "boAnh": "minio"
+    }
+   ]
+  },
+  {
+   "id": "wild",
+   "ten": "VF Wild",
+   "duong": "vf-wild",
+   "loi": "Bán tải điện mở rộng phạm vi",
+   "mauNut": "#3f4a5a",
+   "mauChu": "#fff",
+   "laiThu": false,
+   "traTruocMin": null,
+   "tnds": 0,
+   "mienTruocBa": false,
+   "thuongMai": false,
+   "ghiChu": "Tải trọng thùng 750 kg",
+   "phienBan": [
+    {
+     "ten": "Comfort",
+     "gia": 860000000,
+     "boAnh": "wild"
+    }
+   ]
+  }
+ ],
+ "boAnh": {
+  "vf2": {
+   "dai": 3090,
+   "mau": [
+    {
+     "ma": "xanh-mint",
+     "ten": "Xanh mint",
+     "hex": "#7d9a6e",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    },
+    {
+     "ma": "be",
+     "ten": "Be",
+     "hex": "#d8c19a",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    },
+    {
+     "ma": "hong",
+     "ten": "Hồng",
+     "hex": "#e3a0b8",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    },
+    {
+     "ma": "vang",
+     "ten": "Vàng",
+     "hex": "#f0d050",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-duong",
+     "ten": "Xanh dương",
+     "hex": "#4ea6d6",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    },
+    {
+     "ma": "xam",
+     "ten": "Xám",
+     "hex": "#7b8087",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.627,
+     "khung360": 0
+    }
+   ]
+  },
+  "minio": {
+   "dai": 3090,
+   "mau": [
+    {
+     "ma": "xanh-mint",
+     "ten": "Xanh mint",
+     "hex": "#86c07e",
+     "noc": null,
+     "tiLe": 0.715,
+     "khung360": 0
+    },
+    {
+     "ma": "hong",
+     "ten": "Hồng",
+     "hex": "#e3a0b8",
+     "noc": null,
+     "tiLe": 0.715,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.708,
+     "khung360": 0
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.768,
+     "khung360": 0
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.768,
+     "khung360": 0
+    },
+    {
+     "ma": "trang-noc-den",
+     "ten": "Trắng nóc đen",
+     "hex": "#f2f3f5",
+     "noc": "#16181b",
+     "tiLe": 0.731,
+     "khung360": 0
+    },
+    {
+     "ma": "tim-noc-trang",
+     "ten": "Tím nóc trắng",
+     "hex": "#b264cf",
+     "noc": "#f2f3f5",
+     "tiLe": 0.715,
+     "khung360": 0
+    },
+    {
+     "ma": "tim-noc-xanh-duong",
+     "ten": "Tím nóc xanh dương",
+     "hex": "#b264cf",
+     "noc": "#4ea6d6",
+     "tiLe": 0.715,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-mint-noc-trang",
+     "ten": "Xanh mint nóc trắng",
+     "hex": "#86c07e",
+     "noc": "#f2f3f5",
+     "tiLe": 0.715,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-mint-noc-vang",
+     "ten": "Xanh mint nóc vàng",
+     "hex": "#86c07e",
+     "noc": "#f0d050",
+     "tiLe": 0.715,
+     "khung360": 0
+    },
+    {
+     "ma": "den-noc-vang",
+     "ten": "Đen nóc vàng",
+     "hex": "#16181b",
+     "noc": "#f0d050",
+     "tiLe": 0.768,
+     "khung360": 0
+    },
+    {
+     "ma": "do-noc-trang",
+     "ten": "Đỏ nóc trắng",
+     "hex": "#b3202c",
+     "noc": "#f2f3f5",
+     "tiLe": 0.771,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf3": {
+   "dai": 3190,
+   "mau": [
+    {
+     "ma": "vang",
+     "ten": "Vàng",
+     "hex": "#f0d050",
+     "noc": null,
+     "tiLe": 0.666,
+     "khung360": 36
+    },
+    {
+     "ma": "hong",
+     "ten": "Hồng",
+     "hex": "#e3a0b8",
+     "noc": null,
+     "tiLe": 0.666,
+     "khung360": 36
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.666,
+     "khung360": 36
+    },
+    {
+     "ma": "xanh-duong",
+     "ten": "Xanh dương",
+     "hex": "#4ea6d6",
+     "noc": null,
+     "tiLe": 0.666,
+     "khung360": 36
+    },
+    {
+     "ma": "xanh-urban",
+     "ten": "Xanh mint",
+     "hex": "#8b9a7e",
+     "noc": null,
+     "tiLe": 0.666,
+     "khung360": 36
+    },
+    {
+     "ma": "xam",
+     "ten": "Xám",
+     "hex": "#7b8087",
+     "noc": null,
+     "tiLe": 0.666,
+     "khung360": 36
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.666,
+     "khung360": 36
+    }
+   ]
+  },
+  "ecvan": {
+   "dai": 3767,
+   "mau": [
+    {
+     "ma": "xanh-mint",
+     "ten": "Xanh mint",
+     "hex": "#7d9a6e",
+     "noc": null,
+     "tiLe": 0.788,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.788,
+     "khung360": 0
+    },
+    {
+     "ma": "vang",
+     "ten": "Vàng",
+     "hex": "#f0d050",
+     "noc": null,
+     "tiLe": 0.788,
+     "khung360": 0
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b8432f",
+     "noc": null,
+     "tiLe": 0.788,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf5": {
+   "dai": 3967,
+   "mau": [
+    {
+     "ma": "xam",
+     "ten": "Xám",
+     "hex": "#7b8087",
+     "noc": null,
+     "tiLe": 0.919,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.919,
+     "khung360": 0
+    },
+    {
+     "ma": "vang",
+     "ten": "Vàng",
+     "hex": "#f0d050",
+     "noc": null,
+     "tiLe": 0.919,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-duong",
+     "ten": "Xanh dương",
+     "hex": "#4ea6d6",
+     "noc": null,
+     "tiLe": 0.919,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-urban",
+     "ten": "Xanh mint",
+     "hex": "#8b9a7e",
+     "noc": null,
+     "tiLe": 0.919,
+     "khung360": 0
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.918,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf6": {
+   "dai": 4241,
+   "mau": [
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.885,
+     "khung360": 36
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.885,
+     "khung360": 36
+    },
+    {
+     "ma": "xanh-mint",
+     "ten": "Xanh mint",
+     "hex": "#7d9a6e",
+     "noc": null,
+     "tiLe": 0.885,
+     "khung360": 0
+    },
+    {
+     "ma": "bac",
+     "ten": "Xám",
+     "hex": "#5d6773",
+     "noc": null,
+     "tiLe": 0.885,
+     "khung360": 0
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.885,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf7": {
+   "dai": 4545,
+   "mau": [
+    {
+     "ma": "xanh-mint",
+     "ten": "Xanh mint",
+     "hex": "#7d9a6e",
+     "noc": null,
+     "tiLe": 0.848,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.847,
+     "khung360": 36
+    },
+    {
+     "ma": "xam",
+     "ten": "Xám",
+     "hex": "#7b8087",
+     "noc": null,
+     "tiLe": 0.847,
+     "khung360": 0
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.847,
+     "khung360": 36
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.847,
+     "khung360": 36
+    }
+   ]
+  },
+  "limo": {
+   "dai": 4740,
+   "mau": [
+    {
+     "ma": "infinity-blanc",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.903,
+     "khung360": 0
+    },
+    {
+     "ma": "desat-silver",
+     "ten": "Bạc",
+     "hex": "#c4c8cc",
+     "noc": null,
+     "tiLe": 0.902,
+     "khung360": 0
+    },
+    {
+     "ma": "jet-black",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.902,
+     "khung360": 0
+    },
+    {
+     "ma": "solar-ruby",
+     "ten": "Đỏ",
+     "hex": "#a81c2b",
+     "noc": null,
+     "tiLe": 0.902,
+     "khung360": 0
+    }
+   ]
+  },
+  "mpv7": {
+   "dai": 4740,
+   "mau": [
+    {
+     "ma": "xanh-duong",
+     "ten": "Xanh dương",
+     "hex": "#1f3f6e",
+     "noc": null,
+     "tiLe": 0.881,
+     "khung360": 0
+    },
+    {
+     "ma": "nau",
+     "ten": "Nâu",
+     "hex": "#3f332c",
+     "noc": null,
+     "tiLe": 0.881,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.882,
+     "khung360": 0
+    },
+    {
+     "ma": "xam",
+     "ten": "Xám",
+     "hex": "#7b8087",
+     "noc": null,
+     "tiLe": 0.881,
+     "khung360": 0
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.885,
+     "khung360": 0
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.881,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf8": {
+   "dai": 4750,
+   "mau": [
+    {
+     "ma": "xanh-reu",
+     "ten": "Xanh rêu",
+     "hex": "#173f33",
+     "noc": null,
+     "tiLe": 0.846,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.846,
+     "khung360": 36
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.846,
+     "khung360": 36
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.846,
+     "khung360": 36
+    }
+   ]
+  },
+  "vf8moi": {
+   "dai": 4701,
+   "mau": [
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "cam",
+     "ten": "Cam",
+     "hex": "#a8481f",
+     "noc": null,
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "tim",
+     "ten": "Tím",
+     "hex": "#5c2345",
+     "noc": null,
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-duong",
+     "ten": "Xanh dương",
+     "hex": "#4ea6d6",
+     "noc": null,
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "cam-noc-trang",
+     "ten": "Cam nóc trắng",
+     "hex": "#a8481f",
+     "noc": "#f2f3f5",
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "cam-noc-den",
+     "ten": "Cam nóc đen",
+     "hex": "#a8481f",
+     "noc": "#16181b",
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "tim-noc-trang",
+     "ten": "Tím nóc trắng",
+     "hex": "#5c2345",
+     "noc": "#f2f3f5",
+     "tiLe": 0.898,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-duong-noc-trang",
+     "ten": "Xanh dương nóc trắng",
+     "hex": "#4ea6d6",
+     "noc": "#f2f3f5",
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "den-noc-trang",
+     "ten": "Đen nóc trắng",
+     "hex": "#16181b",
+     "noc": "#f2f3f5",
+     "tiLe": 0.893,
+     "khung360": 0
+    },
+    {
+     "ma": "do-noc-den",
+     "ten": "Đỏ nóc đen",
+     "hex": "#b3202c",
+     "noc": "#16181b",
+     "tiLe": 0.893,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf9": {
+   "dai": 5118,
+   "mau": [
+    {
+     "ma": "zenith-grey",
+     "ten": "Xám",
+     "hex": "#6d7075",
+     "noc": null,
+     "tiLe": 0.868,
+     "khung360": 0
+    },
+    {
+     "ma": "desat-silver",
+     "ten": "Bạc",
+     "hex": "#c4c8cc",
+     "noc": null,
+     "tiLe": 0.868,
+     "khung360": 36
+    },
+    {
+     "ma": "infinity-blanc",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.868,
+     "khung360": 36
+    },
+    {
+     "ma": "urban-mint",
+     "ten": "Xanh mint",
+     "hex": "#6f8a5a",
+     "noc": null,
+     "tiLe": 0.868,
+     "khung360": 0
+    },
+    {
+     "ma": "ivy-green",
+     "ten": "Xanh rêu",
+     "hex": "#1a5a42",
+     "noc": null,
+     "tiLe": 0.873,
+     "khung360": 0
+    },
+    {
+     "ma": "jet-black",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.868,
+     "khung360": 36
+    },
+    {
+     "ma": "solar-ruby",
+     "ten": "Đỏ",
+     "hex": "#a81c2b",
+     "noc": null,
+     "tiLe": 0.868,
+     "khung360": 36
+    }
+   ]
+  },
+  "wild": {
+   "dai": 5376,
+   "mau": [
+    {
+     "ma": "xam",
+     "ten": "Xám",
+     "hex": "#7b8087",
+     "noc": null,
+     "tiLe": 0.908,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf5moi": {
+   "dai": 3967,
+   "mau": [
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.941,
+     "khung360": 0
+    },
+    {
+     "ma": "bac",
+     "ten": "Bạc",
+     "hex": "#9aa1ab",
+     "noc": null,
+     "tiLe": 0.941,
+     "khung360": 0
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.941,
+     "khung360": 0
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.941,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-duong",
+     "ten": "Xanh dương",
+     "hex": "#429cab",
+     "noc": null,
+     "tiLe": 0.941,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf5moip": {
+   "dai": 3967,
+   "mau": [
+    {
+     "ma": "trang-noc-den",
+     "ten": "Trắng nóc đen",
+     "hex": "#f2f3f5",
+     "noc": "#16181b",
+     "tiLe": 0.899,
+     "khung360": 0
+    },
+    {
+     "ma": "den-noc-bac",
+     "ten": "Đen nóc bạc",
+     "hex": "#16181b",
+     "noc": "#9aa1ab",
+     "tiLe": 0.899,
+     "khung360": 0
+    },
+    {
+     "ma": "xam-noc-den",
+     "ten": "Xám nóc đen",
+     "hex": "#636c7a",
+     "noc": "#16181b",
+     "tiLe": 0.899,
+     "khung360": 0
+    },
+    {
+     "ma": "do-noc-den",
+     "ten": "Đỏ nóc đen",
+     "hex": "#b3202c",
+     "noc": "#16181b",
+     "tiLe": 0.899,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-duong-noc-den",
+     "ten": "Xanh dương nóc đen",
+     "hex": "#284b6d",
+     "noc": "#16181b",
+     "tiLe": 0.899,
+     "khung360": 0
+    },
+    {
+     "ma": "be-noc-den",
+     "ten": "Be nóc đen",
+     "hex": "#c8bfae",
+     "noc": "#16181b",
+     "tiLe": 0.899,
+     "khung360": 0
+    }
+   ]
+  },
+  "vf6moi": {
+   "dai": 4241,
+   "mau": [
+    {
+     "ma": "trang",
+     "ten": "Trắng",
+     "hex": "#f2f3f5",
+     "noc": null,
+     "tiLe": 0.835,
+     "khung360": 0
+    },
+    {
+     "ma": "den",
+     "ten": "Đen",
+     "hex": "#16181b",
+     "noc": null,
+     "tiLe": 0.835,
+     "khung360": 0
+    },
+    {
+     "ma": "xam",
+     "ten": "Xám",
+     "hex": "#5d6773",
+     "noc": null,
+     "tiLe": 0.835,
+     "khung360": 0
+    },
+    {
+     "ma": "do",
+     "ten": "Đỏ",
+     "hex": "#b3202c",
+     "noc": null,
+     "tiLe": 0.835,
+     "khung360": 0
+    },
+    {
+     "ma": "xanh-duong",
+     "ten": "Xanh dương",
+     "hex": "#284b6d",
+     "noc": null,
+     "tiLe": 0.835,
+     "khung360": 0
+    }
+   ]
+  }
+ },
+ "goiVay": [
+  {
+   "ma": "12",
+   "ten": "cố định 12 tháng",
+   "laiDau": 10.4,
+   "soThangDau": 12,
+   "laiSau": 13.5,
+   "soNam": 5
+  },
+  {
+   "ma": "24",
+   "ten": "cố định 24 tháng",
+   "laiDau": 9.7,
+   "soThangDau": 24,
+   "laiSau": 13,
+   "soNam": 8
+  }
+ ],
+ "bai": [
+  {
+   "slug": "thu-tuc-mua-xe-tra-gop",
+   "tieu": "Mua ô tô điện VinFast trả góp cần chuẩn bị gì?",
+   "loai": "Bài mẫu",
+   "xe": "vf5",
+   "ngay": "10/12/2026",
+   "tom": "BÀI MẪU để xem bố cục trang tin, nội dung thật sẽ nhập trên Sheet.",
+   "nd": "Đây là bài mẫu để anh xem bố cục trang tin tức. Nội dung thật sẽ được viết và duyệt trên Google Sheet, tab TIN_TUC.\n\n## Đoạn có tiêu đề nhỏ\n\nMột đoạn văn bình thường. Có thể chèn [link tới trang VF 5](/vf5/).\n\nDòng trong bảng | Giá trị\nDòng khác | Giá trị\n= Dòng tổng | Giá trị\n\n~ Ghi chú nhỏ ở cuối bài.",
+   "nguon": ""
+  }
+ ],
+ "chinhSach": "~ Cập nhật ngày 10/12/2026\n\nTrang này cho biết VinFast SAMCO (Đại lý VinFast SAMCO Bình Tân, sau đây gọi là \"chúng tôi\") thu thập, sử dụng và bảo vệ thông tin của Quý khách ra sao khi Quý khách dùng website vinfastsamcobinhtan.com và các kênh mạng xã hội của đại lý.\n\n## Thông tin chúng tôi thu thập\n\nKhi Quý khách gửi biểu mẫu nhận báo giá, tư vấn trả góp hoặc lái thử, chúng tôi nhận: họ tên, số điện thoại, dòng xe, nhu cầu, khu vực (nếu Quý khách điền) và trang hoặc quảng cáo đã dẫn Quý khách đến website.\n\nKhi Quý khách nhắn tin hoặc bình luận trên Facebook, Instagram, TikTok, YouTube của đại lý, chúng tôi nhận nội dung và tên hiển thị mà Quý khách chủ động gửi.\n\n{theoDoi}Trình duyệt của Quý khách lưu lựa chọn giao diện sáng tối trên chính máy của Quý khách. Website dùng phông chữ Google Fonts nên trình duyệt có tải phông chữ từ máy chủ của Google.\n\n## Mục đích sử dụng\n\nChúng tôi chỉ dùng thông tin để liên hệ tư vấn, báo giá, sắp xếp lái thử và chăm sóc Quý khách khi mua xe. Chúng tôi không bán, không cho thuê thông tin của Quý khách.\n\n## Nơi lưu và người được xem\n\nThông tin đăng ký được lưu trong bảng dữ liệu riêng của đại lý (Google Sheet, không chia sẻ công khai) và gửi email báo cho người phụ trách. Chỉ nhân sự kinh doanh phụ trách mới được xem. Chúng tôi chỉ chia sẻ thông tin khi pháp luật yêu cầu, hoặc khi Quý khách đồng ý, ví dụ khi làm hồ sơ vay mua xe với ngân hàng.\n\n## Thời gian lưu\n\nChúng tôi giữ thông tin trong thời gian cần để tư vấn và chăm sóc Quý khách, hoặc đến khi Quý khách yêu cầu xóa, trừ trường hợp pháp luật buộc phải lưu lâu hơn.\n\n## Quyền của Quý khách và cách yêu cầu xóa dữ liệu\n\nQuý khách có quyền xem, sửa, yêu cầu xóa thông tin của mình và rút lại đồng ý nhận liên hệ bất cứ lúc nào. Để yêu cầu, Quý khách gọi hoặc nhắn Zalo số {sdt}, hoặc nhắn tin cho Fanpage, kèm họ tên và số điện thoại đã đăng ký. Chúng tôi xử lý và báo lại trong thời hạn pháp luật quy định.\n\n## Bảo mật\n\nBiểu mẫu gửi qua kết nối mã hóa (https). Bảng dữ liệu không công khai, chỉ tài khoản của đại lý truy cập được.\n\n## Liên hệ\n\nVinFast SAMCO, {diachi}. Điện thoại và Zalo: {sdt}. Fanpage: [VinFast SAMCO](https://www.facebook.com/profile.php?id=61584839976958).\n\n~ Chúng tôi có thể cập nhật chính sách này. Bản mới luôn đăng tại trang này, kèm ngày cập nhật ở đầu trang."
+}

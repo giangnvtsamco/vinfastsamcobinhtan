@@ -1,0 +1,41 @@
+---
+import Khung from '../layouts/Khung.astro';
+import TheXe from '../components/TheXe.astro';
+import FormDangKy from '../components/FormDangKy.astro';
+import { layDuLieu } from '../lib/du-lieu';
+import { daiLy } from '../lib/seo';
+import { u } from '../lib/tinh';
+const d = await layDuLieu();
+---
+<Khung tieu="VinFast SAMCO Bình Tân | Đại lý ô tô điện VinFast TP.HCM" muc="home" ld={daiLy(d)}
+  moTa={`Đại lý VinFast SAMCO Bình Tân: bảng giá ô tô điện VinFast, tính trả góp, lái thử tận nơi, giao xe tại nhà tại TP.HCM và tỉnh lân cận. Gọi ${d.cauHinh.sdtHien}.`}>
+  <section class="wrap home">
+    <img class="logo zoomlogo" src={u('/assets/logo.webp')} alt="VinFast" width="265" height="245">
+    <div class="rule"></div>
+    <h1 class="samco">SAMCO</h1>
+    <div class="bt">BÌNH TÂN</div>
+    <div class="nut">
+      <a class="pill" href={u('/o-to/')}>Xem xe</a>
+      <a class="pill vien" href="#dang-ky" data-chon="bao-gia">Nhận báo giá</a>
+    </div>
+  </section>
+
+  <section class="wrap khoi">
+    <h2 class="tieu">Mua xe điện dễ dàng</h2>
+    <div class="loi3">
+      <div><b>Lái thử tận nơi</b><span>Mang xe đến tận nhà Quý khách tại TP.HCM và các tỉnh lân cận.</span></div>
+      <div><b>Giao xe tại nhà</b><span>Làm thủ tục trọn gói, giao xe tận tay Quý khách.</span></div>
+      <div><b>Hỗ trợ trả góp</b><span>Hỗ trợ vay tối đa, trả góp linh hoạt theo nhu cầu.</span></div>
+    </div>
+  </section>
+
+  <section class="wrap khoi">
+    <h2 class="tieu">Các dòng ô tô điện VinFast</h2>
+    <p class="phu">Chọn xe để xem màu, bảng giá và tính trả góp.</p>
+    <div class="luoi">{d.xe.map((x) => <TheXe x={x} d={d} />)}</div>
+  </section>
+
+  <section class="wrap khoi" id="dang-ky" style="scroll-margin-top:8px">
+    <div class="dk"><FormDangKy tieu="Nhận báo giá và ưu đãi tháng này" /></div>
+  </section>
+</Khung>

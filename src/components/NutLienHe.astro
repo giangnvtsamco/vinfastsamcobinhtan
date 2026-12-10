@@ -1,0 +1,15 @@
+---
+import { KENH } from '../cauhinh';
+import { layDuLieu } from '../lib/du-lieu';
+import { IC } from '../lib/icon';
+interface Props { map?: boolean }
+const { map = false } = Astro.props;
+const c = (await layDuLieu()).cauHinh;
+const banDo = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.diaChi}, ${c.thanhPho}`);
+---
+<div class="ico">
+  <a href={`tel:${c.sdt}`} aria-label="Gọi ngay" data-su-kien="Contact" set:html={IC.goi} />
+  <a href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" aria-label="Zalo" data-su-kien="Contact" set:html={IC.zalo} />
+  <a href={KENH.mess} target="_blank" rel="noopener" aria-label="Messenger" data-su-kien="Contact" set:html={IC.mess} />
+  {map && <a href={banDo} target="_blank" rel="noopener" aria-label="Bản đồ" set:html={IC.map} />}
+</div>

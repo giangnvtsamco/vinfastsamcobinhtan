@@ -1,0 +1,22 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import AnhXe from '../../components/AnhXe.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { u } from '../../lib/tinh';
+const d = await layDuLieu();
+const xeCua = (id: string) => d.xe.find((x) => x.id === id) || d.xe[0];
+---
+<Khung tieu="Tin tức, kinh nghiệm mua xe điện VinFast | VinFast SAMCO" muc="tin"
+  moTa="Tin tức, ưu đãi và kinh nghiệm mua, dùng ô tô điện VinFast từ VinFast SAMCO Bình Tân, TP.HCM.">
+  <div class="wrap">
+    <h1 class="tieu" style="margin-top:26px">Tin tức</h1>
+    <section class="tinds">
+      {d.bai.length === 0 && <p class="phu">Bài viết đang được cập nhật.</p>}
+      {d.bai.map((b) => { const x = xeCua(b.xe); const bo = x.phienBan[0].boAnh; return (
+        <a class="tin" href={u(`/tin-tuc/${b.slug}/`)}>
+          <AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} />
+          <div><span class="loai">{b.loai} · {b.ngay}</span><h2 style="margin:3px 0;font-size:inherit"><span class="tinTieu">{b.tieu}</span></h2><p>{b.tom}</p></div>
+        </a>); })}
+    </section>
+  </div>
+</Khung>

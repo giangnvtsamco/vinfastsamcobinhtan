@@ -1,0 +1,17 @@
+---
+import Khung from '../layouts/Khung.astro';
+import { layDuLieu } from '../lib/du-lieu';
+import { PIXEL_ID } from '../cauhinh';
+import { khoi } from '../lib/tinh';
+const d = await layDuLieu();
+const c = d.cauHinh;
+// Có gắn Meta Pixel thì phải nói rõ với khách
+const theoDoi = PIXEL_ID
+  ? 'Website dùng Meta Pixel của Facebook để đo hiệu quả quảng cáo (ví dụ: bao nhiêu người gửi biểu mẫu sau khi bấm quảng cáo). Meta có thể đặt cookie trên trình duyệt của Quý khách. Quý khách có thể chặn cookie trong cài đặt trình duyệt hoặc cài đặt quảng cáo của Facebook.\n\n'
+  : 'Website không dùng cookie quảng cáo hay công cụ theo dõi. ';
+const nd = d.chinhSach.replace('{theoDoi}', theoDoi).replace(/\{sdt\}/g, c.sdtHien).replace(/\{diachi\}/g, `${c.diaChi}, ${c.thanhPho}`);
+---
+<Khung tieu="Chính sách quyền riêng tư | VinFast SAMCO"
+  moTa="Cách VinFast SAMCO thu thập, sử dụng, bảo vệ thông tin khách hàng và cách yêu cầu xóa dữ liệu.">
+  <article class="wrap bv cs"><h1>Chính sách quyền riêng tư</h1><Fragment set:html={khoi(nd)} /></article>
+</Khung>

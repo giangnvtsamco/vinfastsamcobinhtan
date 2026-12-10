@@ -13,11 +13,6 @@ a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
 
-/* Thanh bản nháp */
-.sw{display:flex;gap:4px}
-.sw button{background:transparent;border:1px solid #555;color:#fff;border-radius:99px;min-height:30px;padding:0 12px;font-size:12px;cursor:pointer}
-.sw button.on{background:#fff;color:#111;border-color:#fff}
-
 /* Menu */
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-height:58px;padding-top:8px;padding-bottom:8px}
 .top nav{display:flex;gap:2px}
@@ -68,7 +63,7 @@ button,input,select{font:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){.anim .car,.anim .car.on,.anim .car.on.rung,.car.rung,.zoomlogo{opacity:1;animation:none}}
 .tam{position:absolute;right:0;top:0;background:#fdf2df;color:var(--tam);font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px}
 
-/* Lưới xe mẫu 1B */
+/* Lưới xe */
 .luoi{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 12px;padding-top:30px;padding-bottom:30px}
 .o{width:calc(50% - 6px);text-align:center;display:block;cursor:pointer}
 .o .carbox{max-width:230px;margin:0 auto;aspect-ratio:2/1;display:flex;align-items:flex-end;justify-content:center}
@@ -85,7 +80,7 @@ button,input,select{font:inherit;color:inherit}
 .nho{font-size:11px;color:var(--muted);margin:7px 0 0}
 .diem{margin:11px 0 0;padding-left:17px;font-size:12px;line-height:1.55}
 
-/* Mẫu 1B */
+/* Trang xe: ảnh + bảng giá */
 .x1{display:grid;grid-template-columns:1fr;gap:18px;padding-top:42px;padding-bottom:42px;scroll-margin-top:0}
 .x1 .trai{text-align:center}
 .x1 .carbox{max-width:420px;margin:0 auto}
@@ -189,7 +184,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .err{color:var(--err);font-size:13px;text-align:center;margin:6px 0 0;min-height:18px}
 .xong{text-align:center;padding:26px 14px;background:var(--ok-bg);color:var(--ok-ink);border-radius:8px;font-weight:600;margin-top:32px}
 
-/* Ghi chú nháp và sheet */
+
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
 @media(min-width:640px){
@@ -208,7 +203,6 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .nutgui[disabled]{opacity:.6;cursor:wait}
 .kt{text-align:center;padding:60px 16px}
 .kt h1{font-family:var(--anton);font-weight:400;text-transform:uppercase;font-size:28px;margin:0 0 16px}
-.seo{max-width:640px;margin:0 auto;padding:24px 16px}
 /* Xoay 360 */
 #b360Box{text-align:center}
 .nut360{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px var(--body);cursor:pointer}
@@ -222,3 +216,40 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .xoay.san .tai{opacity:0;transition:opacity .5s}
 .goiy{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:12px;color:var(--muted);pointer-events:none;transition:opacity .3s}
 .xoay.da .goiy{opacity:0}
+
+/* ---- Bổ sung bản Astro ---- */
+.bang th{padding:7px 6px;border-top:1px solid var(--line);text-align:right;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bang th:first-child{text-align:left}
+.lichb td{font-variant-numeric:tabular-nums}
+h1.tieu,h2.tieu{font-family:var(--anton);font-weight:700;font-synthesis-weight:none;font-size:clamp(24px,5vw,30px);text-align:center;text-transform:uppercase;margin:0 0 6px;line-height:1.2;letter-spacing:.02em}
+.phu{text-align:center;color:var(--muted);font-size:14px;margin:0 auto 4px;max-width:520px}
+.khoi{padding-top:34px;padding-bottom:34px}
+.khoi+.khoi{border-top:1px solid var(--line)}
+/* Lợi ích */
+.loi3{display:grid;grid-template-columns:1fr;gap:12px;max-width:860px;margin:18px auto 0}
+.loi3 div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.loi3 b{display:block;font-family:var(--anton);font-weight:700;font-synthesis-weight:none;font-size:19px;text-transform:uppercase;letter-spacing:.03em}
+.loi3 span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(min-width:640px){.loi3{grid-template-columns:repeat(3,1fr)}}
+.home .nut{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.home .nut .pill{margin-top:0}
+/* Biểu mẫu đặt trong trang */
+.dk{max-width:560px;margin:0 auto}
+.dk .form{margin-top:0;border-top:0;padding-top:0}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+.seg3 button{font-size:13px}
+/* Chân trang */
+.chan{border-top:1px solid var(--line);margin-top:10px;padding:28px 0 30px;text-align:center;font-size:13px;color:var(--muted)}
+.chan b{display:block;font-family:var(--black);font-weight:400;color:var(--ink);font-size:15px;letter-spacing:.02em}
+.chan p{margin:4px 0}
+.chan a.so{color:var(--ink);font-weight:700}
+.chan .mxh{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.chan .mxh a{width:34px;height:34px;border-radius:50%;transition:transform .15s}
+.chan .mxh a:hover{transform:scale(1.1)}
+.chan .mxh svg{display:block;width:100%;height:100%}
+.chan .nho2{font-size:12px;color:var(--faint)}
+.chan .nho2 a{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1.samco{margin:0}
+.tinTieu{font-size:17px;line-height:1.3;font-weight:700}
+@media(min-width:640px){.tinTieu{font-size:20px}}

@@ -1,9 +1,10 @@
 name: Dang web
+# Dựng web bằng Astro và đăng lên GitHub Pages: mỗi lần đẩy code lên main, mỗi giờ (lấy giá mới từ Sheet), hoặc bấm tay.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,9 +21,19 @@ jobs:
       url: ${{ steps.dep.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/dung_web.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      # Chưa gắn tên miền thì web nằm ở giangnvtsamco.github.io/vinfastsamcobinhtan/ (bản nháp, Google không lấy)
+      - run: npm run build
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
       - id: dep
         uses: actions/deploy-pages@v4

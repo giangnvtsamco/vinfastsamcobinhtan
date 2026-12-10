@@ -1,0 +1,21 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import NutLienHe from '../../components/NutLienHe.astro';
+import FormDangKy from '../../components/FormDangKy.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { daiLy } from '../../lib/seo';
+import { u } from '../../lib/tinh';
+const d = await layDuLieu();
+const c = d.cauHinh;
+---
+<Khung tieu="Liên hệ | VinFast SAMCO Bình Tân" muc="lh" ld={daiLy(d)}
+  moTa={`Liên hệ VinFast SAMCO: ${c.diaChi}, ${c.thanhPho}. Điện thoại, Zalo ${c.sdtHien}. Lái thử tận nơi, giao xe tại nhà.`}>
+  <section class="wrap lh1">
+    <img class="logo" src={u('/assets/logo.webp')} alt="VinFast" width="265" height="245">
+    <div class="rule"></div>
+    <h1 class="samco">SAMCO</h1>
+    <NutLienHe map />
+    <div class="diachi"><b>VINFAST SAMCO</b>{c.diaChi}<br>{c.thanhPho}<br><a href={`tel:${c.sdt}`}>Điện thoại, Zalo: {c.sdtHien}</a></div>
+    <div id="dang-ky"><FormDangKy tieu="Để lại thông tin" /></div>
+  </section>
+</Khung>

@@ -1,0 +1,35 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import AnhXe from '../../components/AnhXe.astro';
+import NutLienHe from '../../components/NutLienHe.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { duongDan } from '../../lib/seo';
+import { TEN, MIEN } from '../../cauhinh';
+import { u, khoi } from '../../lib/tinh';
+
+export async function getStaticPaths() {
+  const d = await layDuLieu();
+  return d.bai.map((b) => ({ params: { slug: b.slug }, props: { b } }));
+}
+const d = await layDuLieu();
+const { b } = Astro.props;
+const x = d.xe.find((v) => v.id === b.xe) || d.xe[0];
+const bo = x.phienBan[0].boAnh;
+const iso = (s: string) => { const m = s.match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : undefined; };
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: b.tieu, description: b.tom, datePublished: iso(b.ngay), image: `${MIEN}/assets/og/${x.id}.jpg`,
+    author: { '@type': 'Organization', name: TEN }, publisher: { '@type': 'Organization', name: TEN } },
+  duongDan([['Trang chủ', '/'], ['Tin tức', '/tin-tuc/'], [b.tieu, `/tin-tuc/${b.slug}/`]]),
+];
+---
+<Khung tieu={`${b.tieu} | VinFast SAMCO`} moTa={b.tom} muc="tin" og={x.id} ld={ld}>
+  <article class="wrap bv">
+    <a class="lui" href={u('/tin-tuc/')}>‹ Tin tức</a>
+    <span class="loai">{b.loai} · {b.ngay}</span>
+    <h1>{b.tieu}</h1>
+    <AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} />
+    <Fragment set:html={khoi(b.nd)} />
+    {/^https?:/.test(b.nguon) && <p class="nho">Nguồn: <a class="link" href={b.nguon} target="_blank" rel="noopener">VinFast</a></p>}
+    <NutLienHe />
+  </article>
+</Khung>
