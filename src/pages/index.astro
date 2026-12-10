@@ -1,22 +1,36 @@
 ---
 import Khung from '../layouts/Khung.astro';
 import TheXe from '../components/TheXe.astro';
+import AnhXe from '../components/AnhXe.astro';
 import FormDangKy from '../components/FormDangKy.astro';
 import { layDuLieu } from '../lib/du-lieu';
 import { daiLy } from '../lib/seo';
-import { u } from '../lib/tinh';
+import { u, tien, giaTu } from '../lib/tinh';
 const d = await layDuLieu();
+// Xe nổi bật ở màn hình đầu: đổi ở Sheet, tab _CauHinh, dòng "Xe nổi bật trang chủ" (ghi mã xe, ví dụ vf5)
+const nb = d.xe.find((x) => x.id === d.cauHinh.xeNoiBat) ?? d.xe[0];
+const nbBo = nb.phienBan[0].boAnh;
 ---
 <Khung tieu="VinFast SAMCO Bình Tân | Đại lý ô tô điện VinFast TP.HCM" muc="home" ld={daiLy(d)}
   moTa={`Đại lý VinFast SAMCO Bình Tân: bảng giá ô tô điện VinFast, tính trả góp, lái thử tận nơi, giao xe tại nhà tại TP.HCM và tỉnh lân cận. Gọi ${d.cauHinh.sdtHien}.`}>
   <section class="wrap home">
-    <img class="logo zoomlogo" src={u('/assets/logo.webp')} alt="VinFast" width="265" height="245">
-    <div class="rule"></div>
-    <h1 class="samco">SAMCO</h1>
-    <div class="bt">BÌNH TÂN</div>
-    <div class="nut">
-      <a class="pill" href={u('/o-to/')}>Xem xe</a>
-      <a class="pill vien" href="#dang-ky" data-chon="bao-gia">Nhận báo giá</a>
+    <div class="hieu">
+      <img class="logo zoomlogo" src={u('/assets/logo.webp')} alt="VinFast" width="265" height="245">
+      <div class="rule"></div>
+      <h1 class="samco">SAMCO</h1>
+      <div class="bt">BÌNH TÂN</div>
+    </div>
+    <div class="nb">
+      <a class="nbAnh" href={u(`/${nb.duong}/`)} aria-label={`Xem VinFast ${nb.ten}`}>
+        <AnhXe bo={nbBo} b={d.boAnh[nbBo]} ten={nb.ten} chinh co="(min-width:760px) 440px, 88vw" />
+      </a>
+      <a class="ten" href={u(`/${nb.duong}/`)}>{nb.ten}</a>
+      <p class="nbLoi">{nb.loi}</p>
+      <span class="gia nbGia">Từ {tien(giaTu(nb))} đ</span>
+      <div class="nut">
+        <a class="pill" style={`background:${nb.mauNut};color:${nb.mauChu}`} href="#dang-ky" data-chon="bao-gia" data-xe={nb.id}>Nhận báo giá</a>
+        <a class="pill vien" href={u('/o-to/')}>Xem các xe</a>
+      </div>
     </div>
   </section>
 

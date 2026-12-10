@@ -6,14 +6,17 @@ import { API_URL } from '../cauhinh';
 export interface PhienBan { ten: string; gia: number; boAnh: string }
 export interface Xe {
   id: string; ten: string; duong: string; loi: string; mauNut: string; mauChu: string;
-  laiThu: boolean; traTruocMin: number | null; tnds: number; mienTruocBa: boolean;
+  laiThu: boolean; traTruocMin: number | null; tnds: number; dangKiem: number; mienTruocBa: boolean;
   thuongMai: boolean; ghiChu: string; phienBan: PhienBan[];
 }
 export interface Mau { ma: string; ten: string; hex: string; noc: string | null; tiLe: number; khung360: number }
 export interface BoAnh { dai: number; mau: Mau[] }
 export interface GoiVay { ma: string; ten: string; laiDau: number; soThangDau: number; laiSau: number; soNam: number }
 export interface Bai { slug: string; tieu: string; loai: string; xe: string; ngay: string; tom: string; nd: string; nguon: string }
-export interface CauHinh { sdt: string; sdtHien: string; diaChi: string; thanhPho: string; traTruocMin: number }
+/** Phí lăn bánh, giá xăng dầu: ô trống trên Sheet thì dùng số trong mac-dinh.json. */
+export interface Phi { tnds: number; dangKiem: number; duongBo: number; bienSoKV1: number; bienSoKhac: number }
+export interface NhienLieu { giaXang: number; giaDau: number; ngayGiaNL: string }
+export interface CauHinh extends Phi, NhienLieu { sdt: string; sdtHien: string; diaChi: string; thanhPho: string; traTruocMin: number; xeNoiBat: string }
 export interface DuLieu { cauHinh: CauHinh; xe: Xe[]; boAnh: Record<string, BoAnh>; goiVay: GoiVay[]; bai: Bai[]; chinhSach: string; nguon: string }
 
 async function goiSheet(): Promise<Partial<DuLieu> | null> {

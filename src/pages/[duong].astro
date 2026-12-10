@@ -1,5 +1,5 @@
 ---
-/* Trang từng xe: màu, xoay 360, bảng giá theo phiên bản, tính trả góp, biểu mẫu báo giá. */
+/* Trang từng xe: màu, xoay 360, giá lăn bánh theo phiên bản và nơi đăng ký, thông số, tiền xăng, trả góp, biểu mẫu báo giá. */
 import Khung from '../layouts/Khung.astro';
 import AnhXe from '../components/AnhXe.astro';
 import NutLienHe from '../components/NutLienHe.astro';
@@ -7,7 +7,8 @@ import FormDangKy from '../components/FormDangKy.astro';
 import { layDuLieu } from '../lib/du-lieu';
 import { duongDan } from '../lib/seo';
 import { MIEN } from '../cauhinh';
-import { u, tien, giaTu, nenMau, bangGia, bangTraGop } from '../lib/tinh';
+import thongSo from '../du-lieu/thong-so.json';
+import { u, tien, giaTu, nenMau, bangGia, bangTraGop, bangTs, chonTs, bangXang, TINH, type BoTs } from '../lib/tinh';
 
 export async function getStaticPaths() {
   const d = await layDuLieu();
@@ -19,10 +20,16 @@ const x = d.xe[k], tr = d.xe[(k + d.xe.length - 1) % d.xe.length], sau = d.xe[(k
 const bo = x.phienBan[0].boAnh, b = d.boAnh[bo];
 const traMin = x.traTruocMin || d.cauHinh.traTruocMin;
 const g = d.goiVay[0];
+const c = d.cauHinh;
+const phi = { tnds: c.tnds, dangKiem: c.dangKiem, duongBo: c.duongBo, bienSoKV1: c.bienSoKV1, bienSoKhac: c.bienSoKhac };
+const nl = { giaXang: c.giaXang, giaDau: c.giaDau, ngayGiaNL: c.ngayGiaNL };
+const ts = (thongSo.xe as Record<string, BoTs[]>)[x.id];
+const ts0 = chonTs(ts, x.phienBan[0].ten);
+const xang = x.mienTruocBa; // chỉ xe chạy hoàn toàn bằng điện mới so tiền xăng
 const dong3 = x.thuongMai ? 'Tải trên 600 kg, thùng hàng 2.600 lít' : x.ghiChu || 'Hỗ trợ đăng ký các nền tảng công nghệ: Be, Grab';
 // Dữ liệu cho phần tương tác trên trình duyệt: chỉ những gì trang này cần
 const boDung = [...new Set(x.phienBan.map((p) => p.boAnh))];
-const dlXe = { x, boAnh: Object.fromEntries(boDung.map((k) => [k, d.boAnh[k]])), goiVay: d.goiVay, traMin };
+const dlXe = { x, boAnh: Object.fromEntries(boDung.map((k) => [k, d.boAnh[k]])), goiVay: d.goiVay, traMin, phi, nl, ts: ts || [] };
 const gia = x.phienBan.map((p) => p.gia);
 const ld = [
   {
@@ -55,10 +62,12 @@ const ld = [
         </div>
       </div>
       <div>
-        <h2 class="tieu">Bảng giá</h2>
+        <h2 class="tieu">Giá lăn bánh</h2>
         {x.phienBan.length > 1 && <div class="pbs" id="pbs">{x.phienBan.map((p, i) =>
           <button type="button" data-pb={i} class={i === 0 ? 'on' : ''}>{p.ten}</button>)}</div>}
-        <div id="bangBox" set:html={bangGia(x, 0)} />
+        <label class="noiDk">Đăng ký xe tại
+          <select id="tinh">{TINH.map((t) => <option>{t}</option>)}</select></label>
+        <div id="bangBox" set:html={bangGia(x, 0, phi)} />
         <ul class="diem">
           {x.laiThu && <li>Lái thử tận nơi, giao xe tại nhà</li>}
           <li>Hỗ trợ vay tối đa, trả góp linh hoạt</li>
@@ -68,6 +77,22 @@ const ld = [
         <NutLienHe />
       </div>
     </section>
+
+    {ts0 && <section class="tg">
+      <h2 class="tieu" style="margin-bottom:16px">Thông số chính</h2>
+      <div id="tsBox" set:html={bangTs(ts0)} />
+    </section>}
+
+    {xang && <section class="tg">
+      <h2 class="tieu">Tiết kiệm tiền xăng</h2>
+      <p class="phu" style="margin-bottom:16px">So với xe xăng, dầu Quý khách đang đi.</p>
+      <div class="seg tuy" id="segNL"><button type="button" data-nl="xang" class="on">Xe chạy xăng</button><button type="button" data-nl="dau">Xe chạy dầu</button></div>
+      <div class="keo"><label for="kKm"><span>Quãng đường mỗi tháng</span><span id="kKmV">1.500 km</span></label>
+        <input id="kKm" type="range" min="300" max="5000" step="100" value="1500"></div>
+      <div class="keo"><label for="kL"><span>Xe đang đi tốn</span><span id="kLV">7 lít/100 km</span></label>
+        <input id="kL" type="range" min="3" max="20" step="0.5" value="7"></div>
+      <div id="xBox" set:html={bangXang(1500, false, 7, nl, ts0?.qdKm)} />
+    </section>}
 
     {g && <section class="tg">
       <h2 class="tieu" style="margin-bottom:16px">Tính trả góp</h2>

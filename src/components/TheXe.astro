@@ -7,7 +7,7 @@ const { x, d } = Astro.props;
 const bo = x.phienBan[0].boAnh;
 ---
 <a class="o" href={u(`/${x.duong}/`)}>
-  <AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} />
+  <AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} co="(min-width:640px) 210px, 42vw" />
   <span class="ten">{x.ten}</span>
   <p>{x.loi}</p>
   <span class="gia">Từ {tien(giaTu(x))}</span>

@@ -1,5 +1,13 @@
 ---
 /* Khung chung mọi trang: thẻ cho Google và Facebook, đầu trang, chân trang, thanh nút gọi trên điện thoại. */
+// Phông chữ lưu ngay trên web (không tải từ Google): trình duyệt chỉ tải phần chữ cần dùng
+import '@fontsource/anton/400.css';
+import '@fontsource/archivo-black/400.css';
+import '@fontsource/public-sans/400.css';
+import '@fontsource/public-sans/500.css';
+import '@fontsource/public-sans/600.css';
+import '@fontsource/public-sans/700.css';
+import '@fontsource/public-sans/800.css';
 import '../styles/web.css';
 import { TEN, MIEN, KENH, PIXEL_ID } from '../cauhinh';
 import { layDuLieu } from '../lib/du-lieu';
@@ -41,8 +49,6 @@ const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
 <link rel="icon" href={u('/assets/favicon.png')} type="image/png"><link rel="apple-touch-icon" href={u('/assets/apple-touch-icon.png')}>
 <meta name="theme-color" content="#ffffff">
 <script is:inline>try{var c=localStorage.getItem('samco-che');if(c!=='light'&&c!=='dark')c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',c)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 {ldDs.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 {PIXEL_ID && <script is:inline define:vars={{ PIXEL_ID }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView');</script>}
 </head>

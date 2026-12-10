@@ -272,3 +272,26 @@ h1.samco{margin:0}
 @keyframes song{from{transform:scale(1);opacity:.5}to{transform:scale(1.8);opacity:0}}
 @keyframes reng{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-14deg)}78%{transform:rotate(12deg)}82%{transform:rotate(-10deg)}86%{transform:rotate(8deg)}90%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.noi-goi .vong::before,.noi-goi .vong::after,.noi-goi .vong svg{animation:none}}
+
+/* ---- v2.1: xe nổi bật trang chủ, giá lăn bánh, thông số, tiền xăng ---- */
+.home{min-height:auto;padding-top:18px;padding-bottom:36px;gap:24px}
+.home .logo{width:min(190px,46vw)}
+.home .rule{width:min(188px,46vw);margin:12px 0 14px}
+.hieu{display:flex;flex-direction:column;align-items:center}
+.nb{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center}
+.nbAnh{display:block;width:100%}
+.nb .carbox{max-width:440px;margin:0 auto}
+.nb .ten{font-size:clamp(34px,8vw,46px);margin-top:6px}
+.nbLoi{margin:2px 0 0;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.nbGia{font-size:13px;padding:5px 15px}
+.home .nut{margin-top:18px}
+@media(min-width:760px){
+  .home{flex-direction:row;justify-content:center;gap:64px;min-height:62vh;padding-top:28px}
+  .home .logo{width:230px}
+  .home .rule{width:228px}
+  .nb{max-width:480px}
+}
+.noiDk{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 12px}
+.noiDk select{min-height:38px;border:1px solid var(--line);border-radius:99px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.ts td:last-child{white-space:normal;max-width:62%}
+.nho.canh{color:var(--tam)}

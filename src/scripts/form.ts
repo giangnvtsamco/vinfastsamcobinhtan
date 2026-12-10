@@ -24,6 +24,9 @@ if (fm) {
   // Nút "Lái thử" / "Nhận báo giá" ở chỗ khác trong trang chọn sẵn nhu cầu
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLElement>('[data-chon]');
+    // Nút có ghi kèm xe (data-xe) thì chọn sẵn xe đó trong ô Dòng xe
+    const fX = q<HTMLSelectElement>('fX');
+    if (a?.dataset.xe && fX.querySelector(`option[value="${a.dataset.xe}"]`)) { fX.value = a.dataset.xe; fX.dispatchEvent(new Event('change')); }
     const b = a && fm.querySelector<HTMLButtonElement>(`[data-l="${a.dataset.chon}"]`);
     if (b && !b.disabled) chonNhuCau(b);
   });

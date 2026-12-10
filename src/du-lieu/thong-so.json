@@ -1,0 +1,52 @@
+{
+  "nguon": "Theo trang chính thức vinfastauto.com, cập nhật 10/12/2026",
+  "ghiChu": "Mỗi xe là danh sách bộ thông số. Phiên bản nào có tên chứa chữ ở \"khop\" thì dùng bộ đó (xét từ trên xuống); khop rỗng là bộ dùng cho mọi phiên bản còn lại. qdKm là số km để tính số lần sạc.",
+  "xe": {
+    "vf2": [
+      { "khop": "", "ten": "VF 2", "qdKm": 210, "ts": { "cho": "4 chỗ", "qd": "210 km/lần sạc (NEDC)", "kt": "3.090 x 1.496 x 1.663,2 mm", "cs": "30 kW", "mm": "65 Nm", "pin": "18,3 kWh", "sac": "34 phút (10% - 70%)", "dc": "~24 kW", "tk": "1 túi khí", "mh": "7 inch sau vô lăng" } }
+    ],
+    "vf3": [
+      { "khop": "", "ten": "VF 3", "qdKm": 215, "ts": { "cho": "4 chỗ", "qd": "215 km/lần sạc (NEDC)", "kt": "3.190 x 1.679 x 1.652 mm", "cs": "30 kW", "mm": "110 Nm", "pin": "18,64 kWh", "sac": "36 phút (10% - 70%)", "dc": "24 kW", "tk": "1 túi khí", "mh": "10 inch" } }
+    ],
+    "vf5": [
+      { "khop": "Green", "ten": "VF 5 Mới Green", "qdKm": 320, "ts": { "cho": "5 chỗ", "qd": "320 km/lần sạc (NEDC)", "kt": "3.987 x 1.772 x 1.587 mm", "cs": "72 kW", "mm": "180 Nm", "pin": "37,23 kWh", "sac": "Dưới 25 phút (10% - 70%)", "dc": "60 kW", "tk": "2 túi khí", "mh": "10 inch" } },
+      { "khop": "Premium", "ten": "VF 5 Mới Premium", "qdKm": 370, "ts": { "cho": "5 chỗ", "qd": "370 km/lần sạc", "kt": "3.987 x 1.772 x 1.595 mm", "cs": "72 kW", "mm": "180 Nm", "pin": "43 kWh", "dc": "60 kW", "tk": "6 túi khí", "mh": "10 inch" } },
+      { "khop": "", "ten": "VF 5 Plus", "qdKm": 326, "ts": { "cho": "5 chỗ", "qd": "326 km/lần sạc (NEDC)", "kt": "3.967 x 1.723 x 1.579 mm", "cs": "100 kW", "mm": "135 Nm", "pin": "37,23 kWh", "sac": "33 phút (10% - 70%)", "dc": "~50 kW", "tk": "6 túi khí", "mh": "8 inch" } }
+    ],
+    "vf6": [
+      { "khop": "Mới Comfort", "ten": "VF 6 Mới Comfort", "qdKm": 510, "ts": { "cho": "5 chỗ", "qd": "510 km/lần sạc", "kt": "4.246 x 1.827 x 1.616 mm", "cs": "130 kW", "pin": "60 kWh", "dc": "100 kW", "tk": "2 túi khí", "mh": "10 inch" } },
+      { "khop": "Mới Premium", "ten": "VF 6 Mới Premium", "qdKm": 480, "ts": { "cho": "5 chỗ", "qd": "480 km/lần sạc", "kt": "4.246 x 1.827 x 1.616 mm", "cs": "130 kW", "pin": "60 kWh", "dc": "100 kW", "tk": "6 túi khí", "mh": "12,9 inch" } },
+      { "khop": "Plus", "ten": "VF 6 Plus", "qdKm": 460, "ts": { "cho": "5 chỗ", "qd": "460 km/lần sạc (NEDC)", "kt": "4.241 x 1.834 x 1.580 mm", "cs": "150 kW", "mm": "310 Nm", "pin": "59,6 kWh", "sac": "25 phút (10% - 70%)", "dc": "100 kW", "tk": "7 túi khí", "mh": "12,9 inch" } },
+      { "khop": "", "ten": "VF 6 Eco", "qdKm": 485, "ts": { "cho": "5 chỗ", "qd": "485 km/lần sạc (NEDC)", "kt": "4.241 x 1.834 x 1.580 mm", "cs": "130 kW", "mm": "250 Nm", "pin": "59,6 kWh", "sac": "25 phút (10% - 70%)", "dc": "100 kW", "tk": "4 túi khí", "mh": "12,9 inch" } }
+    ],
+    "vf7": [
+      { "khop": "2 cầu", "ten": "VF 7 Plus 2 cầu (AWD)", "qdKm": 469, "ts": { "cho": "5 chỗ", "qd": "469 km/lần sạc (NEDC)", "kt": "4.545 x 1.890 x 1.635,75 mm", "cs": "260 kW", "mm": "500 Nm", "pin": "70 kWh", "dc": "110 kW" } },
+      { "khop": "Plus", "ten": "VF 7 Plus", "qdKm": 500, "ts": { "cho": "5 chỗ", "qd": "500,5 km/lần sạc (NEDC)", "kt": "4.545 x 1.890 x 1.635,75 mm", "cs": "150 kW", "mm": "310 Nm", "pin": "70 kWh", "dc": "110 kW", "tk": "7 túi khí", "mh": "12,9 inch" } },
+      { "khop": "", "ten": "VF 7 Eco", "qdKm": 440, "ts": { "cho": "5 chỗ", "qd": "440 km/lần sạc (NEDC)", "kt": "4.545 x 1.890 x 1.635,75 mm", "cs": "130 kW", "mm": "250 Nm", "pin": "59,6 kWh", "dc": "100 kW", "tk": "4 túi khí", "mh": "12,9 inch" } }
+    ],
+    "vf8": [
+      { "khop": "Thế hệ mới", "ten": "VF 8 Thế hệ mới", "qdKm": 480, "ts": { "cho": "5 chỗ", "qd": "480 km/lần sạc (NEDC)", "kt": "4.701 x 1.872 x 1.670 mm", "cs": "170 kW", "mm": "330 Nm", "pin": "60,13 kWh", "dc": "100 kW", "tk": "6 túi khí", "mh": "12,9 inch" } },
+      { "khop": "Plus", "ten": "VF 8 Plus", "qdKm": 475, "ts": { "cho": "5 chỗ", "qd": "475 km/lần sạc (NEDC)", "kt": "4.750 x 1.934 x 1.667 mm", "cs": "300 kW", "mm": "620 Nm", "pin": "87,7 kWh", "dc": "149 kW", "tk": "11 túi khí", "mh": "15,6 inch" } },
+      { "khop": "", "ten": "VF 8", "qdKm": 0, "ts": { "cho": "5 chỗ", "kt": "4.750 x 1.934 x 1.667 mm", "tk": "11 túi khí", "mh": "15,6 inch" } }
+    ],
+    "vf9": [
+      { "khop": "Eco", "ten": "VF 9 Eco", "qdKm": 626, "ts": { "cho": "7 chỗ", "qd": "626 km/lần sạc (WLTP)", "cs": "300 kW (402 hp)", "mm": "620 Nm", "pin": "123 kWh", "sac": "35 phút (10% - 70%)", "dd": "2 cầu toàn thời gian (AWD)", "tk": "11 túi khí", "mh": "15,6 inch" } },
+      { "khop": "", "ten": "VF 9 Plus", "qdKm": 602, "ts": { "cho": "7 chỗ", "qd": "602 km/lần sạc (WLTP)", "cs": "300 kW (402 hp)", "mm": "620 Nm", "pin": "123 kWh", "sac": "35 phút (10% - 70%)", "dd": "2 cầu toàn thời gian (AWD)", "tk": "11 túi khí", "mh": "15,6 inch phía trước, 8 inch phía sau" } }
+    ],
+    "limo": [
+      { "khop": "", "ten": "Limo Green", "qdKm": 450, "ts": { "cho": "7 chỗ", "qd": "450 km/lần sạc (NEDC)", "kt": "4.740 x 1.872 x 1.729 mm", "cs": "150 kW", "mm": "280 Nm", "pin": "60,13 kWh", "dc": "80 kW", "tk": "4 túi khí", "mh": "10,1 inch" } }
+    ],
+    "mpv7": [
+      { "khop": "", "ten": "VF MPV 7", "qdKm": 450, "ts": { "cho": "7 chỗ", "qd": "450 km/lần sạc (NEDC)", "kt": "4.740 x 1.872 x 1.734 mm", "cs": "150 kW", "mm": "280 Nm", "pin": "60,13 kWh", "sac": "30 phút (10% - 70%)", "dc": "80 kW", "tk": "4 túi khí", "mh": "10,1 inch" } }
+    ],
+    "ecvan": [
+      { "khop": "", "ten": "EC Van", "qdKm": 175, "ts": { "qd": "175 km/lần sạc (NEDC)", "kt": "3.767 x 1.680 x 1.790 mm", "hang": "2.600 lít", "cs": "30 kW", "mm": "110 Nm", "pin": "18,23 kWh", "sac": "42 phút (10% - 70%)", "dc": "24,2 kW" } }
+    ],
+    "minio": [
+      { "khop": "", "ten": "Minio Green", "qdKm": 210, "ts": { "cho": "4 chỗ", "qd": "210 km/lần sạc (NEDC)", "kt": "3.090 x 1.496 x 1.663,2 mm", "cs": "30 kW", "mm": "65 Nm", "pin": "18,3 kWh", "sac": "34 phút (10% - 70%)", "dc": "~24 kW", "tk": "1 túi khí", "mh": "7 inch sau vô lăng" } }
+    ],
+    "wild": [
+      { "khop": "", "ten": "VF Wild", "qdKm": 0, "ts": { "cho": "5 chỗ", "qd": "Trên 250 km thuần điện, tới 1.000 km khi kết hợp xăng và điện", "kt": "5.376 x 2.069 x 1.873 mm", "cs": "160 kW", "mm": "280 Nm", "pin": "46,4 kWh (LFP)", "lop": "255/70 R18" } }
+    ]
+  }
+}

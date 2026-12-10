@@ -2,7 +2,7 @@
    Dán vào Tiện ích mở rộng > Apps Script của Google Sheet "Website VinFast SAMCO".
    Triển khai: Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai.
    Web chỉ đọc được xe, giá, màu, gói vay, bài Đã đăng. Tab DANG_KY không bao giờ trả ra ngoài. */
-const APP_VER = '2.0.0';
+const APP_VER = '2.1.0';
 const TZ = 'Asia/Ho_Chi_Minh';
 const API = { getData, guiDangKy };
 
@@ -90,7 +90,7 @@ function getData() {
     const id = TXT_(r['Mã']);
     return { id, ten: TXT_(r['Tên xe']), duong: TXT_(r['Đường dẫn']) || id, loi: TXT_(r['Khẩu hiệu']), mauNut: TXT_(r['Màu nút']) || '#111111',
       mauChu: TXT_(r['Màu chữ nút']) || '#ffffff', laiThu: CO_(r['Lái thử']), traTruocMin: SO_(r['Trả trước tối thiểu (%)']) || null,
-      tnds: SO_(r['Bảo hiểm dân sự']), mienTruocBa: CO_(r['Miễn trước bạ']), thuongMai: CO_(r['Xe thương mại']), ghiChu: TXT_(r['Ghi chú']),
+      tnds: SO_(r['Bảo hiểm dân sự']), dangKiem: SO_(r['Phí đăng kiểm']), mienTruocBa: CO_(r['Miễn trước bạ']), thuongMai: CO_(r['Xe thương mại']), ghiChu: TXT_(r['Ghi chú']),
       phienBan: (pb[id] || []).filter(p => p.ten && p.gia > 0) };
   }).filter(x => x.phienBan.length);
   const boAnh = {};
@@ -106,7 +106,12 @@ function getData() {
     slug: TXT_(r['Đường dẫn']), tieu: TXT_(r['Tiêu đề']), loai: TXT_(r['Loại']), xe: TXT_(r['Xe']), ngay: TXT_(r['Ngày đăng']),
     tom: TXT_(r['Mô tả']), nd: TXT_(r['Nội dung']), nguon: TXT_(r['Nguồn']) })).sort((a, b) => dn(b.ngay).localeCompare(dn(a.ngay)));
   const c = cauHinh_();
-  const data = { xe, boAnh, goiVay, bai, cauHinh: { sdt: c['SĐT'].replace(/\D/g, ''), sdtHien: c['SĐT'], diaChi: c['Địa chỉ'], thanhPho: c['Thành phố'], traTruocMin: SO_(c['Trả trước tối thiểu (%)']) } };
+  // Ô trống hoặc thiếu khóa thì web dùng số mặc định trong mã
+  const data = { xe, boAnh, goiVay, bai, cauHinh: { sdt: TXT_(c['SĐT']).replace(/\D/g, ''), sdtHien: TXT_(c['SĐT']), diaChi: TXT_(c['Địa chỉ']), thanhPho: TXT_(c['Thành phố']),
+    traTruocMin: SO_(c['Trả trước tối thiểu (%)']), xeNoiBat: TXT_(c['Xe nổi bật trang chủ']),
+    tnds: SO_(c['Bảo hiểm dân sự 1 năm']), dangKiem: SO_(c['Phí đăng kiểm']), duongBo: SO_(c['Phí bảo trì đường bộ 1 năm']),
+    bienSoKV1: SO_(c['Phí biển số TP.HCM, Hà Nội']), bienSoKhac: SO_(c['Phí biển số tỉnh khác']),
+    giaXang: SO_(c['Giá xăng E10 RON 95 (đ/lít)']), giaDau: SO_(c['Giá dầu diesel (đ/lít)']), ngayGiaNL: TXT_(c['Ngày giá xăng dầu']) } };
   try { cache.put('data', JSON.stringify(data), 300); } catch (e) {}
   return data;
 }
