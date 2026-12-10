@@ -13,12 +13,10 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: true
+# Tách 2 bước như mẫu chuẩn của GitHub: dựng xong mới đăng (đăng ngay trong cùng bước đôi khi không thấy gói web vừa tải lên).
 jobs:
-  dang:
+  dung:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.dep.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,5 +33,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+  dang:
+    needs: dung
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
       - id: dep
         uses: actions/deploy-pages@v5
