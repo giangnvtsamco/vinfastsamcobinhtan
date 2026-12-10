@@ -1,7 +1,7 @@
 // Cấu hình chung của website. Không để mật khẩu, token hay khóa bí mật ở đây: repo công khai.
 
 // Link /exec của Apps Script (nhận đăng ký, cấp dữ liệu từ Sheet lúc dựng web). Để trống thì web dùng src/du-lieu/mac-dinh.json.
-export const API_URL = '';
+export const API_URL = 'https://script.google.com/macros/s/AKfycbwEjvyIGZpGQRw7ZyWF8eTSmEbof_sTXyRTz760z_R-RgvSMAxjAcr8ibfEt3WAuRs/exec';
 
 // Mã Meta Pixel (Trình quản lý sự kiện). Để trống là không gắn Pixel.
 export const PIXEL_ID = '';

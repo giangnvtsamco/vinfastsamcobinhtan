@@ -1,9 +1,7 @@
 :root{
   --bg:#ffffff;--ink:#111111;--muted:#6b7078;--line:#cfd2d6;--soft:#f3f4f5;--ten:#3a3c41;--gia:#e4e5e7;--pill:#111111;--pill-ink:#ffffff;--title:#2b3350;--focus:#111111;--faint:#8b8f96;
   --warn-bg:#fdf2df;--warn-ink:#6b3e00;--tam:#a85d00;--ok-bg:#e6f5ec;--ok-ink:#147a44;--err:#c3281f;color-scheme:light;
-  --anton:Anton,Impact,"Arial Narrow",sans-serif;
-  --black:"Archivo Black","Arial Black",Arial,sans-serif;
-  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 :root[data-theme="dark"]{--bg:#0f1114;--ink:#f1f2f4;--muted:#a3a8b0;--line:#30343a;--soft:#1c1f24;--ten:#e4e6e9;--gia:#2a2e34;--pill:#f1f2f4;--pill-ink:#0f1114;--title:#f1f2f4;--focus:#f1f2f4;--faint:#8b9098;--warn-bg:#2d2210;--warn-ink:#f3cf94;--tam:#a85d00;--ok-bg:#12271b;--ok-ink:#6fdca0;--err:#ff8a80;color-scheme:dark}
 *{box-sizing:border-box}
@@ -30,7 +28,7 @@ button,input,select{font:inherit;color:inherit}
 .home{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:24px;padding-bottom:44px}
 .logo{width:min(250px,62vw);height:auto;display:block}
 .rule{width:min(248px,60vw);height:1px;background:var(--ink);margin:14px 0 18px}
-.samco{font-family:var(--black);font-weight:900;font-synthesis-weight:none;font-size:clamp(40px,10vw,54px);line-height:1;letter-spacing:.005em}
+.samco{font-weight:800;font-size:clamp(40px,10vw,54px);line-height:1;letter-spacing:.005em}
 .bt{font-size:clamp(24px,6vw,31px);line-height:1.2;margin-top:2px}
 .addr{margin:22px 0 0;font-size:15px;line-height:1.5}
 .namecard{margin-top:22px;font-size:20px;line-height:1.4}
@@ -38,7 +36,7 @@ button,input,select{font:inherit;color:inherit}
 .zoomlogo{animation:zoomIn .9s cubic-bezier(.2,1.3,.4,1) both}
 
 /* Nút */
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 28px;border-radius:99px;font-family:var(--anton);font-weight:700;font-synthesis-weight:none;font-size:17px;letter-spacing:.06em;text-transform:uppercase;background:var(--pill);color:var(--pill-ink);border:0;cursor:pointer}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border-radius:99px;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;background:var(--pill);color:var(--pill-ink);border:0;cursor:pointer}
 .gia{display:inline-block;background:var(--gia);border-radius:99px;padding:4px 13px;font-size:11px;font-weight:700;margin-top:8px;white-space:nowrap}
 .ico{display:flex;gap:9px;align-items:center}
 .ico a{display:block;width:44px;height:44px;border-radius:50%;transition:transform .15s}
@@ -46,7 +44,7 @@ button,input,select{font:inherit;color:inherit}
 .ico svg{display:block;width:100%;height:100%}
 
 /* Tên xe */
-.ten{font-family:var(--black);font-weight:900;font-synthesis-weight:none;font-style:italic;color:var(--ten);line-height:1.05;letter-spacing:.01em;transform:skewX(-6deg);display:inline-block}
+.ten{font-weight:800;font-style:italic;color:var(--ten);line-height:1.05;letter-spacing:-.01em;display:inline-block}
 
 /* Xe và chuyển động */
 .carbox{position:relative}
@@ -85,7 +83,7 @@ button,input,select{font:inherit;color:inherit}
 .x1 .trai{text-align:center}
 .x1 .carbox{max-width:420px;margin:0 auto}
 .x1 .ten{font-size:clamp(42px,9vw,58px);margin:12px 0 12px;display:block}
-.x1 h3{font-family:var(--anton);font-weight:700;font-synthesis-weight:none;font-size:24px;text-align:center;text-transform:uppercase;margin:0 0 12px;line-height:1.2;letter-spacing:.02em}
+.x1 h3{font-weight:800;font-size:21px;text-align:center;text-transform:uppercase;margin:0 0 12px;line-height:1.2;letter-spacing:.02em}
 .x1 .ico{justify-content:flex-end;margin-top:12px}
 
 /* Trang xe */
@@ -97,7 +95,7 @@ button,input,select{font:inherit;color:inherit}
 .pbs button{min-height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:12px;font-weight:700;cursor:pointer}
 .pbs button.on{background:var(--pill);color:var(--pill-ink);border-color:var(--pill)}
 .tg{max-width:760px;margin:0 auto;padding-top:16px;padding-bottom:36px}
-.tg h3{font-family:var(--anton);font-weight:700;font-synthesis-weight:none;font-size:24px;text-align:center;text-transform:uppercase;margin:0 0 16px;letter-spacing:.02em}
+.tg h3{font-weight:800;font-size:21px;text-align:center;text-transform:uppercase;margin:0 0 16px;letter-spacing:.02em}
 .keo{margin-bottom:14px}
 .keo label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
 .keo input{width:100%;height:28px;accent-color:var(--ink);margin:0}
@@ -163,7 +161,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .lh1 .ico{justify-content:center;gap:26px;margin:32px 0}
 .lh1 .ico a{width:76px;height:76px}
 .lh1 .diachi{font-size:15px;line-height:1.45}
-.lh1 .diachi b{font-family:var(--black);font-weight:400;display:block}
+.lh1 .diachi b{font-weight:800;display:block}
 .lh1 .mxhT{color:var(--faint);font-size:12px;margin:22px 0 10px;letter-spacing:.04em}
 .lh1 .mxh{display:flex;justify-content:center;gap:12px}
 .lh1 .mxh a{width:38px;height:38px;border-radius:50%;transition:transform .15s}
@@ -202,7 +200,7 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .dongy{font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center}
 .nutgui[disabled]{opacity:.6;cursor:wait}
 .kt{text-align:center;padding:60px 16px}
-.kt h1{font-family:var(--anton);font-weight:400;text-transform:uppercase;font-size:28px;margin:0 0 16px}
+.kt h1{font-weight:800;text-transform:uppercase;font-size:24px;margin:0 0 16px}
 /* Xoay 360 */
 #b360Box{text-align:center}
 .nut360{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px var(--body);cursor:pointer}
@@ -221,14 +219,14 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 .bang th{padding:7px 6px;border-top:1px solid var(--line);text-align:right;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .bang th:first-child{text-align:left}
 .lichb td{font-variant-numeric:tabular-nums}
-h1.tieu,h2.tieu{font-family:var(--anton);font-weight:700;font-synthesis-weight:none;font-size:clamp(24px,5vw,30px);text-align:center;text-transform:uppercase;margin:0 0 6px;line-height:1.2;letter-spacing:.02em}
+h1.tieu,h2.tieu{font-weight:800;font-size:clamp(20px,4.6vw,26px);text-align:center;text-transform:uppercase;margin:0 0 6px;line-height:1.2;letter-spacing:.02em}
 .phu{text-align:center;color:var(--muted);font-size:14px;margin:0 auto 4px;max-width:520px}
 .khoi{padding-top:34px;padding-bottom:34px}
 .khoi+.khoi{border-top:1px solid var(--line)}
 /* Lợi ích */
 .loi3{display:grid;grid-template-columns:1fr;gap:12px;max-width:860px;margin:18px auto 0}
 .loi3 div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.loi3 b{display:block;font-family:var(--anton);font-weight:700;font-synthesis-weight:none;font-size:19px;text-transform:uppercase;letter-spacing:.03em}
+.loi3 b{display:block;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
 .loi3 span{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 @media(min-width:640px){.loi3{grid-template-columns:repeat(3,1fr)}}
 .home .nut{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
@@ -240,7 +238,7 @@ h1.tieu,h2.tieu{font-family:var(--anton);font-weight:700;font-synthesis-weight:n
 .seg3 button{font-size:13px}
 /* Chân trang */
 .chan{border-top:1px solid var(--line);margin-top:10px;padding:28px 0 30px;text-align:center;font-size:13px;color:var(--muted)}
-.chan b{display:block;font-family:var(--black);font-weight:400;color:var(--ink);font-size:15px;letter-spacing:.02em}
+.chan b{display:block;font-weight:800;color:var(--ink);font-size:15px;letter-spacing:.02em}
 .chan p{margin:4px 0}
 .chan a.so{color:var(--ink);font-weight:700}
 .chan .mxh{display:flex;justify-content:center;gap:10px;margin:14px 0}

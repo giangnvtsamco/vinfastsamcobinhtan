@@ -20,5 +20,6 @@ npm run build    # dựng ra thư mục dist/
 - `.github/workflows/dang-web.yml`: tự dựng và đăng web khi đẩy code lên main và mỗi giờ (lấy giá mới từ Sheet).
 
 ## Phiên bản
+- v2.2 (10/12/2026): nối Apps Script thật (biểu mẫu gửi về Sheet, giá lấy từ Sheet mỗi giờ); cả web dùng một phông Public Sans; favicon bo góc.
 - v2.1 (10/12/2026): trang chủ có xe nổi bật (đổi ở _CauHinh); giá lăn bánh đủ khoản theo dự toán VinFast, chọn 34 tỉnh thành; thông số chính từng phiên bản (src/du-lieu/thong-so.json, theo vinfastauto.com); so sánh tiền xăng với xe điện sạc miễn phí; phông chữ lưu trên web, ảnh xe bản 600 px cho điện thoại. Apps Script 2.1.0: thêm cột XE "Phí đăng kiểm" và các khóa phí, giá xăng dầu trong _CauHinh.
 - v2.0 (10/12/2026): làm mới toàn bộ bằng Astro, giữ ngôn ngữ thiết kế của bản cũ. Mỗi trang có sẵn nội dung cho Google; biểu mẫu báo giá, trả góp, lái thử đặt ngay trong trang xe; ghi nguồn khách (utm, fbclid); chỗ gắn Meta Pixel.

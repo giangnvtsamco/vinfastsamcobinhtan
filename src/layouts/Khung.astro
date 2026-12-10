@@ -1,13 +1,12 @@
 ---
 /* Khung chung mọi trang: thẻ cho Google và Facebook, đầu trang, chân trang, thanh nút gọi trên điện thoại. */
-// Phông chữ lưu ngay trên web (không tải từ Google): trình duyệt chỉ tải phần chữ cần dùng
-import '@fontsource/anton/400.css';
-import '@fontsource/archivo-black/400.css';
+// Một phông chữ Public Sans cho cả web (Giang chốt 10/12), lưu ngay trên web: trình duyệt chỉ tải phần chữ cần dùng
 import '@fontsource/public-sans/400.css';
 import '@fontsource/public-sans/500.css';
 import '@fontsource/public-sans/600.css';
 import '@fontsource/public-sans/700.css';
 import '@fontsource/public-sans/800.css';
+import '@fontsource/public-sans/800-italic.css';
 import '../styles/web.css';
 import { TEN, MIEN, KENH, PIXEL_ID } from '../cauhinh';
 import { layDuLieu } from '../lib/du-lieu';
@@ -46,7 +45,7 @@ const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
 <meta property="og:type" content="website"><meta property="og:site_name" content={TEN}><meta property="og:locale" content="vi_VN">
 <meta property="og:title" content={tieu}><meta property="og:description" content={moTa}><meta property="og:url" content={duongChuan}><meta property="og:image" content={anhOg}>
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href={u('/assets/favicon.png')} type="image/png"><link rel="apple-touch-icon" href={u('/assets/apple-touch-icon.png')}>
+<link rel="icon" href={u('/assets/favicon.png')} type="image/png"><link rel="icon" href={u('/assets/icon-192.png')} type="image/png" sizes="192x192"><link rel="apple-touch-icon" href={u('/assets/apple-touch-icon.png')}>
 <meta name="theme-color" content="#ffffff">
 <script is:inline>try{var c=localStorage.getItem('samco-che');if(c!=='light'&&c!=='dark')c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',c)}catch(e){}</script>
 {ldDs.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
