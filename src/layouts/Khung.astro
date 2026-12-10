@@ -73,6 +73,11 @@ const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
   <a class="z" href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact">Zalo</a>
   <a class="m" href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact">Nhắn tin</a>
 </div>
+<div class="noi" role="group" aria-label="Liên hệ nhanh">
+  <a class="noi-goi" href={`tel:${c.sdt}`} data-su-kien="Contact" aria-label={`Gọi ${c.sdtHien}`}><span class="nhan">{c.sdtHien}</span><span class="vong" set:html={IC.goi} /></a>
+  <a href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Zalo"><span class="nhan">Chat Zalo</span><span class="vong" set:html={IC.zalo} /></a>
+  <a href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Messenger"><span class="nhan">Nhắn Messenger</span><span class="vong" set:html={IC.mess} /></a>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>

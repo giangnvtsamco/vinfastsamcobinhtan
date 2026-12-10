@@ -253,3 +253,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offs
 h1.samco{margin:0}
 .tinTieu{font-size:17px;line-height:1.3;font-weight:700}
 @media(min-width:640px){.tinTieu{font-size:20px}}
+
+/* Nút liên hệ nổi góc phải (máy tính; điện thoại đã có thanh dưới đáy) */
+.noi{display:none}
+@media(min-width:760px){
+  .noi{position:fixed;right:22px;bottom:26px;z-index:6;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+  .noi a{position:relative;display:flex;align-items:center;gap:10px}
+  .noi .vong{position:relative;display:block;width:54px;height:54px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform .15s}
+  .noi .vong svg{display:block;width:100%;height:100%;position:relative;z-index:1}
+  .noi a:hover .vong{transform:scale(1.08)}
+  .noi .nhan{background:var(--pill);color:var(--pill-ink);font-size:13px;font-weight:700;padding:7px 13px;border-radius:99px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .15s,transform .15s;pointer-events:none}
+  .noi a:hover .nhan,.noi a:focus-visible .nhan,.noi .noi-goi .nhan{opacity:1;transform:none}
+  .noi-goi .nhan{background:#17a300;color:#fff;font-size:15px;letter-spacing:.02em}
+  .noi-goi .vong::before,.noi-goi .vong::after{content:"";position:absolute;inset:0;border-radius:50%;background:#1fc404;opacity:.5;animation:song 2s ease-out infinite}
+  .noi-goi .vong::after{animation-delay:1s}
+  .noi-goi .vong svg{animation:reng 3s ease-in-out infinite}
+}
+@keyframes song{from{transform:scale(1);opacity:.5}to{transform:scale(1.8);opacity:0}}
+@keyframes reng{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-14deg)}78%{transform:rotate(12deg)}82%{transform:rotate(-10deg)}86%{transform:rotate(8deg)}90%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.noi-goi .vong::before,.noi-goi .vong::after,.noi-goi .vong svg{animation:none}}
