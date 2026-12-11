@@ -4,7 +4,7 @@
 export const API_URL = 'https://script.google.com/macros/s/AKfycbwEjvyIGZpGQRw7ZyWF8eTSmEbof_sTXyRTz760z_R-RgvSMAxjAcr8ibfEt3WAuRs/exec';
 
 // Mã Meta Pixel (Trình quản lý sự kiện). Để trống là không gắn Pixel.
-export const PIXEL_ID = '';
+export const PIXEL_ID = '1815515049558958';
 
 export const TEN = 'VinFast SAMCO';
 export const MIEN = 'https://vinfastsamcobinhtan.com';
