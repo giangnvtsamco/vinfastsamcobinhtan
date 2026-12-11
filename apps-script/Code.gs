@@ -2,7 +2,7 @@
    Dán vào Tiện ích mở rộng > Apps Script của Google Sheet "Website VinFast SAMCO".
    Triển khai: Ứng dụng web, Thực thi với tư cách: Tôi, Người có quyền truy cập: Bất kỳ ai.
    Web chỉ đọc được xe, giá, màu, gói vay, bài Đã đăng. Tab DANG_KY không bao giờ trả ra ngoài. */
-const APP_VER = '2.1.0';
+const APP_VER = '2.1.1';
 const TZ = 'Asia/Ho_Chi_Minh';
 const API = { getData, guiDangKy };
 
@@ -28,7 +28,12 @@ function doGet() {
 // Sửa Sheet xong thì bỏ bộ nhớ tạm, lần dựng web kế tiếp lấy số mới
 function onEdit() { CacheService.getScriptCache().remove('data'); }
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('Website').addItem('Cập nhật báo cáo tuần', 'baoCaoTuan').addToUi();
+  SpreadsheetApp.getUi().createMenu('Website')
+    .addItem('Cập nhật web ngay', 'capNhatWeb')
+    .addItem('Cập nhật báo cáo tuần', 'baoCaoTuan')
+    .addSeparator()
+    .addItem('Dán mã GitHub', 'datMaGitHub')
+    .addToUi();
 }
 
 /* ---------- Hàm chung ---------- */
@@ -156,6 +161,38 @@ function guiDangKy(f) {
        'Ngày lái thử: ' + ngay, 'Nguồn: ' + TXT_(f.nguon), '', 'Mở Sheet: ' + SpreadsheetApp.getActive().getUrl()].join('\n'));
   } catch (e) { ghiLog_('guiDangKy/email', 0, String(e)); } // lỗi gửi mail không làm mất đăng ký của khách
   return { ok: true };
+}
+
+/* ---------- Cập nhật web ngay (menu Website) ----------
+   Sửa giá, màu, bài viết xong thì bấm: GitHub dựng lại web với số mới trong 2–3 phút.
+   Mã GitHub nằm trong Thuộc tính tập lệnh, không nằm trong code, web không đọc được.
+   Mã chỉ có quyền chạy lại bước dựng web của repo vinfastsamcobinhtan. */
+const GH_REPO = 'giangnvtsamco/vinfastsamcobinhtan', GH_WF = 'dang-web.yml';
+function datMaGitHub() {
+  const ui = SpreadsheetApp.getUi();
+  const r = ui.prompt('Mã GitHub', 'Dán mã bắt đầu bằng github_pat_ (làm 1 lần; mã hết hạn thì dán mã mới).', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const ma = r.getResponseText().trim();
+  if (!/^(github_pat_|ghp_)\w{20,}$/.test(ma)) return ui.alert('Mã không đúng dạng. Vui lòng dán lại mã bắt đầu bằng github_pat_.');
+  PropertiesService.getScriptProperties().setProperty('GITHUB_TOKEN', ma);
+  ui.alert('Đã lưu mã. Từ giờ sửa Sheet xong bấm Website > Cập nhật web ngay.');
+}
+function capNhatWeb() {
+  const ui = SpreadsheetApp.getUi();
+  const ma = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!ma) return ui.alert('Chưa có mã GitHub. Vui lòng vào Website > Dán mã GitHub trước.');
+  CacheService.getScriptCache().remove('data');
+  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + GH_REPO + '/actions/workflows/' + GH_WF + '/dispatches', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + ma, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    payload: JSON.stringify({ ref: 'main' }),
+  });
+  const c = res.getResponseCode();
+  if (c === 204 || c === 200) return SpreadsheetApp.getActive().toast('Web sẽ có số mới sau khoảng 2–3 phút.', 'Đã gửi', 8);
+  ghiLog_('capNhatWeb', 0, 'GitHub ' + c);
+  ui.alert(c === 401 ? 'Mã GitHub đã hết hạn hoặc sai. Vui lòng tạo mã mới rồi vào Website > Dán mã GitHub.'
+    : c === 403 || c === 404 ? 'Mã GitHub chưa có quyền Actions (Read and write) cho repo vinfastsamcobinhtan. Vui lòng tạo lại mã.'
+    : 'GitHub đang bận (mã ' + c + '). Vui lòng thử lại sau ít phút.');
 }
 
 /* ---------- Báo cáo tuần (menu Website, hoặc tự chạy mỗi sáng) ---------- */
