@@ -1,55 +1,111 @@
 ---
 import Khung from '../layouts/Khung.astro';
 import TheXe from '../components/TheXe.astro';
+import TheTin from '../components/TheTin.astro';
 import AnhXe from '../components/AnhXe.astro';
-import FormDangKy from '../components/FormDangKy.astro';
+import HangKhach from '../components/HangKhach.astro';
+import DangKyNen from '../components/DangKyNen.astro';
 import { layDuLieu } from '../lib/du-lieu';
 import { daiLy } from '../lib/seo';
-import { u, tien, giaTu } from '../lib/tinh';
+import { u, tien, giaTu, traTruocTu, HET_SAC_MP } from '../lib/tinh';
 const d = await layDuLieu();
+const c = d.cauHinh, min = c.traTruocMin;
 // Xe nổi bật ở màn hình đầu: đổi ở Sheet, tab _CauHinh, dòng "Xe nổi bật trang chủ" (ghi mã xe, ví dụ vf5)
-const nb = d.xe.find((x) => x.id === d.cauHinh.xeNoiBat) ?? d.xe[0];
+const nb = d.xe.find((x) => x.id === c.xeNoiBat) ?? d.xe[0];
 const nbBo = nb.phienBan[0].boAnh;
+const nho = d.xe.find((x) => x.id === 'vf3' && x !== nb) ?? d.xe.find((x) => x !== nb) ?? nb;
+const nhoBo = nho.phienBan[0].boAnh;
+const viec: [string, string, string, string][] = [
+  ['/tra-gop/', 'Mua xe trả góp', `Trả trước từ ${min}% giá trị xe, vay đến 8 năm. Hướng dẫn hồ sơ từng bước.`, 'M3 9h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4'],
+  ['/tinh-phi-lan-banh/', 'Tính phí lăn bánh', 'Giá từng phiên bản và các khoản phí chi tiết theo nơi đăng ký xe.', 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01'],
+  ['/dang-ky-lai-thu/', 'Lái thử tận nơi', 'Mang xe đến tận nhà Quý khách tại TP.HCM và các tỉnh lân cận, miễn phí.', 'M5 17H3v-5l2-5h11l3 5h2v5h-2M9 17h6M5 12h14M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+];
+const lyDo: [string, string, string][] = [
+  ['Showroom 805 m² tại Bình Tân', `Trưng bày xe VinFast tại ${c.diaChi}, thuận tiện từ miền Tây và các quận phía tây TP.HCM.`, 'M4 21V8l8-5 8 5v13M9 21v-7h6v7M4 21h16'],
+  ['Lái thử, giao xe tận nhà', 'Quý khách không cần sắp xếp thời gian ra showroom. Xe đến tận nơi, giao tận tay.', 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
+  ['Hồ sơ trọn gói', 'Hỗ trợ thủ tục vay, đăng ký xe và bấm biển số từ đầu đến khi Quý khách nhận xe.', 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6'],
+  ['Giá rõ ràng từng khoản', 'Bảng giá theo VinFast, tính sẵn phí lăn bánh và trả góp ngay trên website.', 'M20 12l-8 8-9-9V3h8zM7.5 7.5h.01'],
+];
 ---
 <Khung tieu="VinFast SAMCO Bình Tân | Đại lý ô tô điện VinFast TP.HCM" muc="home" ld={daiLy(d)}
-  moTa={`Đại lý VinFast SAMCO Bình Tân: bảng giá ô tô điện VinFast, tính trả góp, lái thử tận nơi, giao xe tại nhà tại TP.HCM và tỉnh lân cận. Gọi ${d.cauHinh.sdtHien}.`}>
-  <section class="wrap home">
-    <div class="hieu">
-      <img class="logo zoomlogo" src={u('/assets/logo.webp')} alt="VinFast" width="265" height="245">
-      <div class="rule"></div>
-      <h1 class="samco">SAMCO</h1>
-      <div class="bt">BÌNH TÂN</div>
-    </div>
-    <div class="nb">
-      <a class="nbAnh" href={u(`/${nb.duong}/`)} aria-label={`Xem VinFast ${nb.ten}`}>
-        <AnhXe bo={nbBo} b={d.boAnh[nbBo]} ten={nb.ten} chinh co="(min-width:760px) 440px, 88vw" />
-      </a>
-      <a class="ten" href={u(`/${nb.duong}/`)}>{nb.ten}</a>
-      <p class="nbLoi">{nb.loi}</p>
-      <span class="gia nbGia">Từ {tien(giaTu(nb))} đ</span>
-      <div class="nut">
-        <a class="pill" style={`background:${nb.mauNut};color:${nb.mauChu}`} href="#dang-ky" data-chon="bao-gia" data-xe={nb.id}>Nhận báo giá</a>
-        <a class="pill vien" href={u('/o-to/')}>Xem các xe</a>
+  moTa={`Đại lý VinFast SAMCO Bình Tân: bảng giá ô tô điện VinFast, tính trả góp, lái thử tận nơi, giao xe tại nhà tại TP.HCM và tỉnh lân cận. Gọi ${c.sdtHien}.`}>
+  <section class="bangNgoai" aria-label="Nổi bật">
+    <div class="bang1" id="bang">
+      <div class="tam1">
+        <div class="wrap">
+          <div class="chu">
+            <h2>VinFast {nb.ten}</h2>
+            <p class="phu1">Giá từ <b>{tien(giaTu(nb))} đ</b></p>
+            <ul>
+              {nb.mienTruocBa && <li>Lệ phí trước bạ 0%</li>}
+              {nb.mienTruocBa && <li>Miễn phí sạc V-Green đến {HET_SAC_MP}</li>}
+              <li>Trả trước từ {tien(traTruocTu(nb, min))} đ</li>
+              {nb.laiThu && <li>Lái thử tận nơi</li>}
+              <li>Giao xe tại nhà</li>
+            </ul>
+            <div class="nut"><button type="button" class="pill" data-hop={nb.id}>Nhận báo giá</button><a class="pill vien" href={u(`/${nb.duong}/`)}>Xem chi tiết</a></div>
+          </div>
+          <a class="xe1" href={u(`/${nb.duong}/`)} aria-label={`Xem VinFast ${nb.ten}`}><AnhXe bo={nbBo} b={d.boAnh[nbBo]} ten={nb.ten} chinh co="(min-width:760px) 560px, 92vw" /></a>
+        </div>
+      </div>
+      <div class="tam1 t2">
+        <div class="wrap">
+          <div class="chu">
+            <h2>Lái thử tận nơi, giao xe tại nhà</h2>
+            <p class="phu1">Phục vụ TP.HCM và các tỉnh lân cận</p>
+            <div class="nut"><a class="pill" href={u('/dang-ky-lai-thu/')}>Đăng ký lái thử</a></div>
+          </div>
+          <div class="chum">{['limo-do-gia-dinh', 'limo-trang-gia-lai', 'vf5-do-co-chu'].map((f) => <img src={u(`/assets/khach/${f}.webp`)} alt="Khách nhận xe tại VinFast SAMCO Bình Tân" width="640" height="800" loading="lazy">)}</div>
+        </div>
+      </div>
+      <div class="tam1">
+        <div class="wrap">
+          <div class="chu">
+            <h2>Trả góp từ {min}%, nhận xe về nhà</h2>
+            <p class="phu1">VinFast {nho.ten} trả trước chỉ từ <b>{tien(traTruocTu(nho, min))} đ</b></p>
+            <ul><li>Vay đến {100 - min}% giá trị xe</li><li>Thời hạn vay đến 8 năm</li><li>Hướng dẫn hồ sơ từng bước</li></ul>
+            <div class="nut"><a class="pill" href={u('/tra-gop/')}>Thủ tục trả góp</a><a class="pill vien" href={u('/tinh-phi-lan-banh/')}>Tính ngay</a></div>
+          </div>
+          <a class="xe1" href={u(`/${nho.duong}/`)} aria-label={`Xem VinFast ${nho.ten}`}><AnhXe bo={nhoBo} b={d.boAnh[nhoBo]} ten={nho.ten} co="(min-width:760px) 560px, 92vw" /></a>
+        </div>
       </div>
     </div>
+    <div class="cham">{[1, 2, 3].map((i) => <button type="button" aria-label={`Xem mục ${i}`} aria-current={i === 1 ? 'true' : 'false'} />)}</div>
   </section>
 
+  <section class="wrap viec">
+    {viec.map(([h, t, m, p]) => <a href={u(h)}><span class="vt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p}/></svg></span><b>{t}</b><span class="m">{m}</span><span class="nutCt">Chi tiết</span></a>)}
+  </section>
+
+  <section class="wrap khoi" id="xe">
+    <h2 class="tieu"><small>Các dòng xe đang kinh doanh tại</small>VinFast SAMCO Bình Tân</h2>
+    <div class="luoi">{d.xe.map((x) => <TheXe x={x} d={d} />)}</div>
+    <p class="nho giua">Giá niêm yết theo VinFast, chưa trừ ưu đãi trong tháng.</p>
+  </section>
+
+  <section class="vay"><div class="wrap">
+    <div><h2>Hỗ trợ vay mua xe đến {100 - min}% giá trị xe</h2><p>Trả góp đến 8 năm, tư vấn gói vay phù hợp thu nhập</p></div>
+    <a class="pill" href={`tel:${c.sdt}`} data-su-kien="Contact">Gọi {c.sdtHien}</a>
+  </div></section>
+
   <section class="wrap khoi">
-    <h2 class="tieu">Mua xe điện dễ dàng</h2>
-    <div class="loi3">
-      <div><b>Lái thử tận nơi</b><span>Mang xe đến tận nhà Quý khách tại TP.HCM và các tỉnh lân cận.</span></div>
-      <div><b>Giao xe tại nhà</b><span>Làm thủ tục trọn gói, giao xe tận tay Quý khách.</span></div>
-      <div><b>Hỗ trợ trả góp</b><span>Hỗ trợ vay tối đa, trả góp linh hoạt theo nhu cầu.</span></div>
+    <h2 class="tieu"><small>Vì sao nên mua xe tại</small>VinFast SAMCO Bình Tân</h2>
+    <div class="viSao">
+      <img src={u('/assets/showroom.webp')} srcset={`${u('/assets/showroom-640.webp')} 640w, ${u('/assets/showroom.webp')} 1200w`} sizes="(min-width:760px) 500px, 92vw" alt="Mặt tiền showroom VinFast SAMCO Bình Tân" width="1200" height="725" loading="lazy">
+      <div>{lyDo.map(([t, m, p]) => <div class="ly"><span class="vt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={p}/></svg></span><div><h3>{t}</h3><p>{m}</p></div></div>)}</div>
     </div>
   </section>
 
-  <section class="wrap khoi">
-    <h2 class="tieu">Các dòng ô tô điện VinFast</h2>
-    <p class="phu">Chọn xe để xem màu, bảng giá và tính trả góp.</p>
-    <div class="luoi">{d.xe.map((x) => <TheXe x={x} d={d} />)}</div>
-  </section>
+  <section class="khoi nenNhat"><div class="wrap">
+    <h2 class="tieu"><small>Cảm ơn Quý khách đã tin chọn</small>Khách hàng nhận xe</h2>
+    <HangKhach />
+  </div></section>
 
-  <section class="wrap khoi" id="dang-ky" style="scroll-margin-top:8px">
-    <div class="dk"><FormDangKy tieu="Nhận báo giá và ưu đãi tháng này" /></div>
-  </section>
+  {d.bai.length > 0 && <section class="wrap khoi">
+    <h2 class="tieu">Tin tức VinFast</h2>
+    <div class="hangTin">{d.bai.slice(0, 3).map((b, i) => <TheTin b={b} d={d} i={i} />)}</div>
+    <p class="giua"><a class="link" href={u('/tin-tuc/')}>Xem tất cả tin tức</a></p>
+  </section>}
+
+  <DangKyNen />
 </Khung>

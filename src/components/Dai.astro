@@ -1,0 +1,6 @@
+---
+/* Dải tiêu đề đầu các trang trong. */
+interface Props { tieu: string; phu?: string }
+const { tieu, phu } = Astro.props;
+---
+<div class="dai"><div class="wrap"><h1>{tieu}</h1>{phu && <p>{phu}</p>}</div></div>

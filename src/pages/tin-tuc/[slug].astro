@@ -22,7 +22,7 @@ const ld = [
   duongDan([['Trang chủ', '/'], ['Tin tức', '/tin-tuc/'], [b.tieu, `/tin-tuc/${b.slug}/`]]),
 ];
 ---
-<Khung tieu={`${b.tieu} | VinFast SAMCO`} moTa={b.tom} muc="tin" og={x.id} ld={ld}>
+<Khung tieu={`${b.tieu} | VinFast SAMCO`} moTa={b.tom} muc="tin" xe={x.id} og={x.id} ld={ld}>
   <article class="wrap bv">
     <a class="lui" href={u('/tin-tuc/')}>‹ Tin tức</a>
     <span class="loai">{b.loai} · {b.ngay}</span>

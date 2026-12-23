@@ -1,0 +1,45 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import Dai from '../../components/Dai.astro';
+import FormDangKy from '../../components/FormDangKy.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { duongDan } from '../../lib/seo';
+import { u, tien, bangTraGop } from '../../lib/tinh';
+const d = await layDuLieu(), c = d.cauHinh, min = c.traTruocMin;
+const x = d.xe.find((v) => v.id === c.xeNoiBat) ?? d.xe[0], g = d.goiVay[d.goiVay.length - 1];
+---
+<Khung tieu="Thủ tục mua xe VinFast trả góp | VinFast SAMCO Bình Tân" muc="tg" xe={x.id} ld={duongDan([['Trang chủ', '/'], ['Thủ tục trả góp', '/tra-gop/']])}
+  moTa={`Mua ô tô điện VinFast trả góp: trả trước từ ${min}%, vay đến 8 năm. Hồ sơ cần chuẩn bị, các bước vay và ví dụ số tiền góp mỗi tháng.`}>
+  <Dai tieu="Thủ tục trả góp" phu={`Trả trước từ ${min}% giá trị xe, vay đến 8 năm`} />
+  <div class="wrap haiLech">
+    <article class="bv">
+      <p>Mua xe trả góp là trả trước một phần giá xe, phần còn lại vay ngân hàng và trả dần hàng tháng. Tiền gốc chia đều theo số tháng vay, tiền lãi tính trên dư nợ còn lại nên giảm dần theo thời gian.</p>
+      <h2>Các bước mua xe trả góp</h2>
+      <ol>
+        <li>Chọn xe, phiên bản và tính số tiền trả trước.</li>
+        <li>Gửi hồ sơ, chúng tôi giới thiệu gói vay phù hợp để Quý khách chọn.</li>
+        <li>Ngân hàng thẩm định và ra thông báo cho vay.</li>
+        <li>Quý khách thanh toán phần trả trước, đăng ký xe và bấm biển số.</li>
+        <li>Ký hợp đồng vay, ngân hàng giải ngân, nhận xe tại showroom hoặc giao tại nhà.</li>
+      </ol>
+      <h2>Hồ sơ cá nhân thường gồm</h2>
+      <ul>
+        <li>Căn cước công dân, giấy tờ cư trú</li>
+        <li>Giấy tờ tình trạng hôn nhân</li>
+        <li>Giấy tờ chứng minh thu nhập: hợp đồng lao động, sao kê lương, giấy phép kinh doanh hoặc hợp đồng cho thuê tài sản</li>
+      </ul>
+      <h2>Hồ sơ doanh nghiệp thường gồm</h2>
+      <ul>
+        <li>Giấy chứng nhận đăng ký doanh nghiệp, điều lệ</li>
+        <li>Căn cước công dân của người đại diện pháp luật</li>
+        <li>Báo cáo tài chính, tờ khai thuế gần nhất</li>
+        <li>Sao kê tài khoản, hợp đồng kinh tế đầu ra, đầu vào</li>
+      </ul>
+      <p class="nho">Mỗi ngân hàng có thể yêu cầu thêm giấy tờ. Quý khách chưa đủ hồ sơ vẫn có thể gọi để được hướng dẫn trường hợp của mình.</p>
+      {g && <><h2>Ví dụ: VinFast {x.ten}, trả trước 20%, vay {g.soNam} năm</h2>
+      <div set:html={bangTraGop(x.phienBan[0].gia, 20, g.soNam, g)} /></>}
+      <p><a class="link" href={u('/tinh-phi-lan-banh/')}>Tính cho mẫu xe khác</a> · VinFast {x.ten} giá từ {tien(x.phienBan[0].gia)} đ</p>
+    </article>
+    <aside id="dang-ky" class="theForm"><FormDangKy nhuCau="tra-gop" tieu="Đăng ký mua xe trả góp" /></aside>
+  </div>
+</Khung>

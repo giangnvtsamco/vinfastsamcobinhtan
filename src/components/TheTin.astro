@@ -1,0 +1,13 @@
+---
+import type { Bai, DuLieu } from '../lib/du-lieu';
+import AnhXe from './AnhXe.astro';
+import { u } from '../lib/tinh';
+interface Props { b: Bai; d: DuLieu; i?: number }
+const { b, d, i = 0 } = Astro.props;
+const x = d.xe.find((v) => v.id === b.xe) || d.xe[0];
+const bo = x.phienBan[0].boAnh;
+---
+<a class="theTin" href={u(`/tin-tuc/${b.slug}/`)}>
+  <div class="nenXe"><AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} mi={i % d.boAnh[bo].mau.length} co="(min-width:760px) 320px, 88vw" /></div>
+  <div><span class="loai">{b.loai} · {b.ngay}</span><h3>{b.tieu}</h3><p>{b.tom}</p></div>
+</a>

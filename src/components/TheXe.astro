@@ -1,14 +1,14 @@
 ---
 import type { Xe, DuLieu } from '../lib/du-lieu';
 import AnhXe from './AnhXe.astro';
-import { u, tien, giaTu } from '../lib/tinh';
+import { u, tien, giaTu, traTruocTu } from '../lib/tinh';
 interface Props { x: Xe; d: DuLieu }
 const { x, d } = Astro.props;
 const bo = x.phienBan[0].boAnh;
 ---
 <a class="o" href={u(`/${x.duong}/`)}>
-  <AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} co="(min-width:640px) 210px, 42vw" />
-  <span class="ten">{x.ten}</span>
-  <p>{x.loi}</p>
-  <span class="gia">Từ {tien(giaTu(x))}</span>
+  <div class="nenXe"><AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} co="(min-width:640px) 210px, 42vw" /></div>
+  <h3>VinFast {x.ten}</h3>
+  <span class="gTu">Giá từ: {tien(giaTu(x))} đ</span>
+  <span class="tTu">Trả trước từ: {tien(traTruocTu(x, d.cauHinh.traTruocMin))} đ</span>
 </a>

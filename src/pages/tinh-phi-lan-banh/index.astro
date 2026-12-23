@@ -1,0 +1,37 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import Dai from '../../components/Dai.astro';
+import DangKyNen from '../../components/DangKyNen.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { duongDan } from '../../lib/seo';
+import { bangGia, bangTraGop, TINH } from '../../lib/tinh';
+const d = await layDuLieu(), c = d.cauHinh, g = d.goiVay[0];
+const k = Math.max(0, d.xe.findIndex((x) => x.id === c.xeNoiBat)), x = d.xe[k];
+const phi = { tnds: c.tnds, dangKiem: c.dangKiem, duongBo: c.duongBo, bienSoKV1: c.bienSoKV1, bienSoKhac: c.bienSoKhac };
+const min = x.traTruocMin || c.traTruocMin;
+---
+<Khung tieu="Tính phí lăn bánh, trả góp xe VinFast | VinFast SAMCO Bình Tân" muc="gia" xe={x.id} ld={duongDan([['Trang chủ', '/'], ['Tính phí lăn bánh', '/tinh-phi-lan-banh/']])}
+  moTa="Tự tính giá lăn bánh và số tiền trả góp hàng tháng cho mọi mẫu ô tô điện VinFast, theo phiên bản và tỉnh thành đăng ký xe.">
+  <Dai tieu="Tính phí lăn bánh" phu="Chọn xe và nơi đăng ký, bảng tính cập nhật ngay" />
+  <section class="wrap hai" id="lanBanh">
+    <div class="hopTinh">
+      <h2>Tính phí lăn bánh</h2>
+      <div class="f"><label for="lTinh">Nơi đăng ký</label><select id="lTinh">{TINH.map((t) => <option>{t}</option>)}</select></div>
+      <div class="f"><label for="lXe">Dòng xe</label><select id="lXe">{d.xe.map((o, i) => <option value={i} selected={i === k}>VinFast {o.ten}</option>)}</select></div>
+      <div class="f"><label for="lPb">Phiên bản</label><select id="lPb">{x.phienBan.map((p, i) => <option value={i}>{p.ten}</option>)}</select></div>
+      <div id="lGia" set:html={bangGia(x, 0, phi)} />
+    </div>
+    {g && <div class="hopTinh">
+      <h2>Tính trả góp</h2>
+      {d.goiVay.length > 1 && <div class="f"><label for="lGoi">Gói lãi suất mẫu</label><select id="lGoi">{d.goiVay.map((o, i) => <option value={i}>{o.ten[0].toUpperCase() + o.ten.slice(1)}</option>)}</select></div>}
+      <div class="keo"><label for="lTra"><span>Trả trước</span><span id="lTraV">{min}%</span></label><input id="lTra" type="range" min={min} max="90" step="1" value={min}></div>
+      <div class="keo"><label for="lNam"><span>Thời hạn vay</span><span id="lNamV">{g.soNam} năm</span></label><input id="lNam" type="range" min="1" max="8" step="1" value={g.soNam}></div>
+      <div id="lGop" set:html={bangTraGop(x.phienBan[0].gia, min, g.soNam, g)} />
+    </div>}
+  </section>
+  <DangKyNen />
+  <script type="application/json" id="dlLan" set:html={JSON.stringify({ xe: d.xe, phi, goiVay: d.goiVay, min: c.traTruocMin })} />
+  <script>
+    import '../../scripts/lan-banh';
+  </script>
+</Khung>
