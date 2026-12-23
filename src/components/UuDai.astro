@@ -1,0 +1,25 @@
+---
+/* Khung ưu đãi trên trang xe. Chỉ ghi chính sách đã kiểm: trước bạ, sạc miễn phí theo VinFast; dịch vụ đại lý đã được duyệt. */
+import type { Xe, CauHinh } from '../lib/du-lieu';
+import { HET_SAC_MP } from '../lib/tinh';
+interface Props { x: Xe; c: CauHinh; traMin: number }
+const { x, c, traMin } = Astro.props;
+const ds = [
+  x.mienTruocBa && 'Lệ phí trước bạ 0%',
+  x.mienTruocBa && `Miễn phí sạc tại trạm V-Green đến ${HET_SAC_MP} (khách cá nhân, tối đa 10 lần mỗi tháng)`,
+  `Hỗ trợ vay đến ${100 - traMin}% giá trị xe, trả góp đến 8 năm`,
+  x.laiThu && 'Lái thử tận nơi tại TP.HCM và các tỉnh lân cận',
+  'Hỗ trợ đăng ký xe, bấm biển số',
+  'Giao xe tại nhà',
+  x.thuongMai ? 'Tải trên 600 kg, thùng hàng 2.600 lít' : x.ghiChu || 'Hỗ trợ đăng ký các nền tảng công nghệ: Be, Grab',
+  'Mua từ 50 xe: liên hệ để nhận chính sách riêng',
+].filter(Boolean);
+---
+<div class="uuDai">
+  <p class="u1">Ưu đãi khi mua xe</p>
+  <h2>VinFast {x.ten}</h2>
+  <p class="u2">Tại VinFast SAMCO Bình Tân</p>
+  <ul>{ds.map((t) => <li>{t}</li>)}</ul>
+  <p class="u3">Ưu đãi giảm giá thay đổi theo từng tháng. Quý khách để lại số điện thoại hoặc gọi <a href={`tel:${c.sdt}`} data-su-kien="Contact">{c.sdtHien}</a> để nhận giá tốt nhất.</p>
+  <button type="button" class="pill" data-hop={x.id}>Nhận báo giá ngay</button>
+</div>

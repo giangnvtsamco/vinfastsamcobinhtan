@@ -11,25 +11,31 @@ import '../styles/web.css';
 import { TEN, MIEN, KENH, PIXEL_ID } from '../cauhinh';
 import { layDuLieu } from '../lib/du-lieu';
 import { u } from '../lib/tinh';
-import { IC, ICN, GL } from '../lib/icon';
+import { IC, ICN, GL, GOI } from '../lib/icon';
+import FormDangKy from '../components/FormDangKy.astro';
 
 interface Props {
   tieu: string;        // tiêu đề trang (thẻ title)
   moTa: string;        // mô tả cho Google
-  muc?: 'home' | 'xe' | 'tin' | 'lh' | '';
+  muc?: 'home' | 'gt' | 'gia' | 'xe' | 'tg' | 'lt' | 'tin' | 'lh' | '';
   og?: string;         // mã ảnh chia sẻ trong /assets/og/
   ld?: object | object[];
   canon?: string;      // đường dẫn chuẩn, mặc định là trang hiện tại
   robots?: string;
+  xe?: string;         // mã xe chọn sẵn trong hộp Báo giá nhanh
 }
-const { tieu, moTa, muc = '', og = 'vf3', ld, canon } = Astro.props;
+const { tieu, moTa, muc = '', og = 'vf3', ld, canon, xe = '' } = Astro.props;
 // Bản nháp (đăng dưới thư mục con) thì không cho Google lấy
 const robots = import.meta.env.BASE_URL !== '/' ? 'noindex,nofollow' : (Astro.props.robots ?? 'index,follow');
 const d = await layDuLieu();
 const c = d.cauHinh;
 const duongChuan = MIEN + (canon ?? Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), ''));
 const anhOg = `${MIEN}/assets/og/${og}.jpg`;
-const menu: [string, string, string][] = [['/', 'Trang chủ', 'home'], ['/o-to/', 'Ô tô', 'xe'], ['/tin-tuc/', 'Tin tức', 'tin'], ['/lien-he/', 'Liên hệ', 'lh']];
+const menu: [string, string, string][] = [['/', 'Trang chủ', 'home'], ['/gioi-thieu/', 'Giới thiệu', 'gt'], ['/bang-gia/', 'Bảng giá', 'gia'], ['/o-to/', 'Xe VinFast', 'xe'],
+  ['/tra-gop/', 'Thủ tục trả góp', 'tg'], ['/dang-ky-lai-thu/', 'Đăng ký lái thử', 'lt'], ['/tin-tuc/', 'Tin tức', 'tin'], ['/lien-he/', 'Liên hệ', 'lh']];
+const nhanh: [string, string][] = [['/bang-gia/', 'Bảng giá xe'], ['/tinh-phi-lan-banh/', 'Tính phí lăn bánh'], ['/tra-gop/', 'Mua xe trả góp'], ['/dang-ky-lai-thu/', 'Đăng ký lái thử'], ['/tin-tuc/', 'Tin tức'], ['/lien-he/', 'Liên hệ']];
+// Trang chủ: tên đại lý là tiêu đề chính (h1); trang khác đã có h1 riêng
+const TheTen = muc === 'home' ? 'h1' : 'b';
 const mxh: [keyof typeof KENH, string][] = [['fb', 'Facebook'], ['ig', 'Instagram'], ['th', 'Threads'], ['tt', 'TikTok'], ['yt', 'YouTube']];
 const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
 ---
@@ -48,33 +54,53 @@ const ldDs = ld ? (Array.isArray(ld) ? ld : [ld]) : [];
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href={u('/assets/favicon.png')} type="image/png"><link rel="icon" href={u('/assets/icon-192.png')} type="image/png" sizes="192x192"><link rel="apple-touch-icon" href={u('/assets/apple-touch-icon.png')}>
 <meta name="theme-color" content="#ffffff">
-<script is:inline>try{var c=localStorage.getItem('samco-che');if(c!=='light'&&c!=='dark')c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',c)}catch(e){}
+<script is:inline>try{var c=localStorage.getItem('samco-che');if(c==='auto')c=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';if(c!=='dark')c='light';document.documentElement.setAttribute('data-theme',c)}catch(e){}
 // Bật hiệu ứng xe ngay từ đầu để xe không hiện rồi tắt rồi hiện lại (nháy) khi mở trang
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anim')</script>
 {ldDs.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
 {PIXEL_ID && <script is:inline define:vars={{ PIXEL_ID }}>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',PIXEL_ID);fbq('track','PageView');</script>}
 </head>
-<body>
+<body data-ko-hop={["lt", "tg", "lh"].includes(muc) ? "1" : undefined}>
+<div class="dauTren"><div class="wrap">
+  <button type="button" class="moMenu" id="moMenu" aria-label="Mở menu" aria-expanded="false" aria-controls="dau"><span></span><span></span><span></span></button>
+  <a class="nhanHieu" href={u('/')} aria-label="Trang chủ"><img class="logo" src={u('/assets/logo.webp')} alt="VinFast" width="265" height="245"></a>
+  <div class="tenDl"><TheTen class="tenDlT">VinFast SAMCO Bình Tân</TheTen><span>{c.diaChi}, {c.thanhPho}</span></div>
+  <a class="hotline" href={`tel:${c.sdt}`} data-su-kien="Contact" aria-label={`Gọi ${c.sdtHien}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={GOI} fill="currentColor"/></svg>
+    <span><small>Hotline bán xe</small><b>{c.sdtHien}</b></span></a>
+</div></div>
 <header class="top" id="dau"><div class="wrap">
-  <nav>{menu.map(([h, t, k]) => <a href={u(h)} class={k === muc ? 'on' : ''} aria-current={k === muc ? 'page' : undefined} data-astro-prefetch="viewport">{t}</a>)}</nav>
-  <div class="tools">
-    <div class="che" id="che" role="group" aria-label="Giao diện">
-      <button type="button" data-che="light" title="Sáng" aria-label="Sáng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg></button>
-      <button type="button" data-che="dark" title="Tối" aria-label="Tối"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
-      <button type="button" data-che="auto" title="Tự động" aria-label="Tự động"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
-    </div>
-  </div>
+  <nav aria-label="Menu chính">{menu.map(([h, t, k]) => k === 'xe'
+    ? <div class="coCon"><a href={u(h)} class={k === muc ? 'on' : ''} aria-current={k === muc ? 'page' : undefined}>{t} <i aria-hidden="true">▾</i></a>
+        <div class="con"><div class="wrap">{d.xe.map((x) => { const bo = x.phienBan[0].boAnh; return (
+          <a href={u(`/${x.duong}/`)}><img src={u(`/assets/xe/${bo}/${d.boAnh[bo].mau[0].ma}-600.webp`)} alt="" width="600" height="319" loading="lazy"><span>{x.ten}</span></a>); })}</div></div></div>
+    : <a href={u(h)} class={k === muc ? 'on' : ''} aria-current={k === muc ? 'page' : undefined}>{t}</a>)}</nav>
 </div></header>
 
 <main><slot /></main>
 
 <footer class="chan"><div class="wrap">
-  <b>{TEN}</b>
-  <p>Đại lý ô tô điện VinFast · {c.diaChi}, {c.thanhPho}</p>
-  <p>Điện thoại, Zalo: <a class="so" href={`tel:${c.sdt}`}>{c.sdtHien}</a></p>
-  <div class="mxh">{mxh.map(([k, t]) => <a href={KENH[k]} target="_blank" rel="noopener" aria-label={t} title={t} set:html={IC[k]} />)}</div>
-  <p class="nho2"><a href={u('/chinh-sach-bao-mat/')}>Chính sách quyền riêng tư</a> · © 2026 {TEN}</p>
-</div></footer>
+  <div>
+    <b>{TEN} Bình Tân</b>
+    <p>{c.diaChi}, {c.thanhPho}</p>
+    <p>Hotline, Zalo: <a class="so" href={`tel:${c.sdt}`}>{c.sdtHien}</a></p>
+    <div class="mxh">{mxh.map(([k, t]) => <a href={KENH[k]} target="_blank" rel="noopener" aria-label={t} title={t} set:html={IC[k]} />)}</div>
+  </div>
+  <div>
+    <b>Thông tin nhanh</b>
+    <ul>{nhanh.map(([h, t]) => <li><a href={u(h)}>{t}</a></li>)}</ul>
+  </div>
+  <div class="rong">
+    <b>Ô tô VinFast</b>
+    <ul class="c2">{d.xe.map((x) => <li><a href={u(`/${x.duong}/`)}>VinFast {x.ten}</a></li>)}</ul>
+  </div>
+</div>
+<div class="day"><div class="wrap">
+  <span>© 2026 {TEN} · <a href={u('/chinh-sach-bao-mat/')}>Chính sách quyền riêng tư</a></span>
+  <div class="che" id="che" role="group" aria-label="Giao diện">
+    <button type="button" data-che="light">Sáng</button><button type="button" data-che="dark">Tối</button><button type="button" data-che="auto">Tự động</button>
+  </div>
+</div></div></footer>
 
 <div class="ghim">
   <a class="g" href={`tel:${c.sdt}`} data-su-kien="Contact"><Fragment set:html={GL.goi} />Gọi ngay</a>
@@ -83,9 +109,13 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 </div>
 <div class="noi" role="group" aria-label="Liên hệ nhanh">
   <a class="noi-goi" href={`tel:${c.sdt}`} data-su-kien="Contact" aria-label={`Gọi ${c.sdtHien}`}><span class="nhan">{c.sdtHien}</span><span class="vong" set:html={ICN.goi} /></a>
-  <a href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Zalo"><span class="nhan">Chat Zalo</span><span class="vong" set:html={ICN.zalo} /></a>
+  <a href={`https://zalo.me/${c.sdt}`} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Zalo"><span class="nhan">{c.sdtHien}</span><span class="vong" set:html={ICN.zalo} /></a>
   <a href={KENH.mess} target="_blank" rel="noopener" data-su-kien="Contact" aria-label="Messenger"><span class="nhan">Nhắn Messenger</span><span class="vong" set:html={ICN.mess} /></a>
 </div>
+<dialog class="hop" id="hopBaoGia" aria-label="Báo giá nhanh">
+  <button type="button" class="dongHop" aria-label="Đóng">×</button>
+  <FormDangKy gon ma="h" tieu="Báo giá nhanh" chon={xe} />
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>

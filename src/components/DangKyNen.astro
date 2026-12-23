@@ -1,0 +1,11 @@
+---
+/* Khối đăng ký cuối trang: ảnh khách nhận xe bên trái, biểu mẫu nền xanh bên phải. */
+import FormDangKy from './FormDangKy.astro';
+import { u } from '../lib/tinh';
+interface Props { chon?: string; tieu?: string; nhuCau?: 'bao-gia' | 'tra-gop' | 'lai-thu' }
+const { chon, tieu = 'Nhận bảng báo giá và đăng ký lái thử', nhuCau } = Astro.props;
+---
+<section class="dkNen" id="dang-ky">
+  <div class="dkAnh"><img src={u('/assets/khach/limo-do-gia-dinh.webp')} alt="Khách nhận xe tại VinFast SAMCO Bình Tân" width="640" height="800" loading="lazy"></div>
+  <div class="dkForm"><FormDangKy {chon} {tieu} {nhuCau} /></div>
+</section>

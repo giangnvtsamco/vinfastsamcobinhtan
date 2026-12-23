@@ -292,7 +292,7 @@
    "loi": "Rộng rãi, tối ưu dịch vụ",
    "mauNut": "#2f7d4f",
    "mauChu": "#fff",
-   "laiThu": false,
+   "laiThu": true,
    "traTruocMin": null,
    "tnds": 873400,
    "dangKiem": 340000,

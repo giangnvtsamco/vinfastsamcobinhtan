@@ -37,6 +37,7 @@ const bo = (t: string) => ({
   tt: o('#000', g(10.2, 11, 1.0833, p(S.tt, '#25f4ee')) + g(11.8, 12.6, 1.0833, p(S.tt, '#fe2c55')) + g(11, 11.8, 1.0833, p(S.tt, '#fff'))),
   yt: o('#fff', g(7, 7, 1.4167, p(S.yt, '#f00'))),
 });
+export const GOI = S.goi;
 export const IC = bo('c');
 export const ICN = bo('n');
 // Thanh Gọi/Zalo/Nhắn tin dưới cùng (điện thoại): logo trong vòng tròn trắng

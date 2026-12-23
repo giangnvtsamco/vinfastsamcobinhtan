@@ -1,0 +1,12 @@
+---
+/* Ảnh khách nhận xe thật tại showroom (khách đã đồng ý cho đăng; biển số và mặt trẻ em đã che). */
+import { u } from '../lib/tinh';
+const ds: [string, string][] = [
+  ['limo-trang-gia-lai', 'Khách Gia Lai nhận Limo Green trắng'], ['limo-do-gia-dinh', 'Gia đình nhận Limo Green đỏ'], ['vf3-tay-ninh', 'Khách Tây Ninh nhận VF 3'],
+  ['limo-den-gia-dinh', 'Gia đình nhận Limo Green đen'], ['vf5-do-co-chu', 'Cô chú nhận VF 5 đỏ'], ['limo-do-hai-cha-con', 'Hai cha con nhận Limo Green đỏ'],
+  ['limo-trang-gia-dinh', 'Gia đình nhận Limo Green trắng'], ['limo-do-hai-me-con', 'Hai mẹ con nhận Limo Green đỏ'],
+];
+---
+<div class="hangKhach" tabindex="0" role="group" aria-label="Ảnh khách nhận xe">
+  {ds.map(([f, t]) => <figure><img src={u(`/assets/khach/${f}.webp`)} alt={`${t} tại VinFast SAMCO Bình Tân`} width="640" height="800" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>)}
+</div>

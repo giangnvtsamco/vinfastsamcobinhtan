@@ -1,14 +1,15 @@
 ---
 import Khung from '../../layouts/Khung.astro';
+import Dai from '../../components/Dai.astro';
 import TheXe from '../../components/TheXe.astro';
 import { layDuLieu } from '../../lib/du-lieu';
 import { duongDan } from '../../lib/seo';
 const d = await layDuLieu();
 ---
-<Khung tieu="Bảng giá ô tô điện VinFast | VinFast SAMCO Bình Tân" muc="xe" ld={duongDan([['Trang chủ', '/'], ['Ô tô', '/o-to/']])}
-  moTa={`Bảng giá ${d.xe.length} dòng ô tô điện VinFast tại VinFast SAMCO Bình Tân, TP.HCM: ${d.xe.map((x) => x.ten).join(', ')}.`}>
+<Khung tieu="Các dòng ô tô điện VinFast | VinFast SAMCO Bình Tân" muc="xe" ld={duongDan([['Trang chủ', '/'], ['Ô tô', '/o-to/']])}
+  moTa={`Xem ${d.xe.length} dòng ô tô điện VinFast tại VinFast SAMCO Bình Tân, TP.HCM: ${d.xe.map((x) => x.ten).join(', ')}.`}>
+  <Dai tieu="Ô tô điện VinFast" phu="Chọn xe để xem màu, giá lăn bánh và tính trả góp" />
   <div class="wrap">
-    <h1 class="tieu" style="margin-top:26px">Ô tô điện VinFast</h1>
     <section class="luoi">{d.xe.map((x) => <TheXe x={x} d={d} />)}</section>
   </div>
 </Khung>

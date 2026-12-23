@@ -1,0 +1,23 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import Dai from '../../components/Dai.astro';
+import AnhXe from '../../components/AnhXe.astro';
+import DangKyNen from '../../components/DangKyNen.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { duongDan } from '../../lib/seo';
+import { u, tien } from '../../lib/tinh';
+const d = await layDuLieu();
+---
+<Khung tieu="Bảng giá xe ô tô điện VinFast mới nhất | VinFast SAMCO Bình Tân" muc="gia" ld={duongDan([['Trang chủ', '/'], ['Bảng giá', '/bang-gia/']])}
+  moTa={`Bảng giá niêm yết ${d.xe.length} dòng ô tô điện VinFast theo từng phiên bản tại VinFast SAMCO Bình Tân, TP.HCM: ${d.xe.map((x) => x.ten).join(', ')}.`}>
+  <Dai tieu="Bảng giá xe VinFast" phu="Giá niêm yết đã gồm VAT, chưa trừ ưu đãi trong tháng" />
+  <section class="wrap bGia">
+    {d.xe.map((x) => { const bo = x.phienBan[0].boAnh; return (
+      <div class="hang">
+        <a class="hx" href={u(`/${x.duong}/`)}><div class="nenXe"><AnhXe bo={bo} b={d.boAnh[bo]} ten={x.ten} co="230px" /></div><h2>VinFast {x.ten}</h2></a>
+        <table class="bang ke1"><tbody>{x.phienBan.map((p) => <tr><td>{p.ten}</td><td>{tien(p.gia)} đ</td></tr>)}</tbody></table>
+        <div class="hn"><a class="pill vien" href={u(`/${x.duong}/`)}>Xem chi tiết</a><button type="button" class="pill" data-hop={x.id}>Nhận báo giá</button></div>
+      </div>); })}
+  </section>
+  <DangKyNen />
+</Khung>

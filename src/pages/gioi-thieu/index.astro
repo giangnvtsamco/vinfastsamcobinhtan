@@ -1,0 +1,26 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import Dai from '../../components/Dai.astro';
+import HangKhach from '../../components/HangKhach.astro';
+import DangKyNen from '../../components/DangKyNen.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { daiLy } from '../../lib/seo';
+import { u } from '../../lib/tinh';
+const d = await layDuLieu(), c = d.cauHinh;
+const banDo = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${c.diaChi}, ${c.thanhPho}`);
+---
+<Khung tieu="Giới thiệu đại lý VinFast SAMCO Bình Tân" muc="gt" ld={daiLy(d)}
+  moTa={`Đại lý VinFast SAMCO Bình Tân khai trương ngày 19/10/2024 tại ${c.diaChi}, ${c.thanhPho}, showroom 805 m², bán xe và dịch vụ ô tô điện VinFast.`}>
+  <Dai tieu="Giới thiệu" phu="Đại lý VinFast SAMCO Bình Tân" />
+  <section class="wrap viSao gt">
+    <img src={u('/assets/showroom.webp')} srcset={`${u('/assets/showroom-640.webp')} 640w, ${u('/assets/showroom.webp')} 1200w`} sizes="(min-width:760px) 500px, 92vw" alt="Mặt tiền showroom VinFast SAMCO Bình Tân" width="1200" height="725">
+    <div class="bv">
+      <h2>Chào mừng Quý khách đến VinFast SAMCO Bình Tân</h2>
+      <p>Đại lý khai trương ngày 19/10/2024 tại {c.diaChi}, {c.thanhPho}, thuộc Tổng công ty SAMCO, với phòng trưng bày 805 m² và xưởng dịch vụ sửa chữa, bảo dưỡng ngay tại chỗ.</p>
+      <p>Chúng tôi tư vấn đủ các dòng ô tô điện VinFast từ xe đô thị nhỏ gọn, xe gia đình 7 chỗ đến xe chở hàng. Quý khách được lái thử tận nơi, hỗ trợ hồ sơ vay, đăng ký xe và giao xe tại nhà.</p>
+      <p><a class="link" href={banDo} target="_blank" rel="noopener">Xem đường đi trên bản đồ</a></p>
+    </div>
+  </section>
+  <section class="khoi nenNhat"><div class="wrap"><h2 class="tieu"><small>Cảm ơn Quý khách đã tin chọn</small>Khách hàng nhận xe</h2><HangKhach /></div></section>
+  <DangKyNen />
+</Khung>

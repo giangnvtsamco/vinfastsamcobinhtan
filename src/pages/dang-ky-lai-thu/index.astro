@@ -1,0 +1,29 @@
+---
+import Khung from '../../layouts/Khung.astro';
+import Dai from '../../components/Dai.astro';
+import FormDangKy from '../../components/FormDangKy.astro';
+import { layDuLieu } from '../../lib/du-lieu';
+import { duongDan } from '../../lib/seo';
+import { u } from '../../lib/tinh';
+const d = await layDuLieu(), c = d.cauHinh;
+---
+<Khung tieu="Đăng ký lái thử xe VinFast tận nơi | VinFast SAMCO Bình Tân" muc="lt" ld={duongDan([['Trang chủ', '/'], ['Đăng ký lái thử', '/dang-ky-lai-thu/']])}
+  moTa={`Đăng ký lái thử ô tô điện VinFast miễn phí, mang xe đến tận nhà tại TP.HCM và các tỉnh lân cận. Gọi ${c.sdtHien}.`}>
+  <Dai tieu="Đăng ký lái thử" phu="Miễn phí, mang xe đến tận nơi tại TP.HCM và các tỉnh lân cận" />
+  <div class="wrap haiLech">
+    <article class="bv">
+      <img class="anhBv" src={u('/assets/showroom.webp')} srcset={`${u('/assets/showroom-640.webp')} 640w, ${u('/assets/showroom.webp')} 1200w`} sizes="(min-width:760px) 600px, 92vw" alt="Showroom VinFast SAMCO Bình Tân" width="1200" height="725">
+      <h2>Lái thử trong 3 bước</h2>
+      <ol>
+        <li>Quý khách để lại số điện thoại, mẫu xe và ngày thuận tiện.</li>
+        <li>Chúng tôi gọi lại xác nhận lịch, địa điểm: nhà riêng, nơi làm việc hoặc tại showroom.</li>
+        <li>Xe đến đúng hẹn, Quý khách lái thử cùng nhân viên tư vấn.</li>
+      </ol>
+      <p>Người cầm lái cần có giấy phép lái xe ô tô còn hạn. Quý khách chưa có bằng vẫn có thể ngồi trải nghiệm cùng nhân viên.</p>
+      <h2>Các mẫu xe có lái thử</h2>
+      <p>{d.xe.filter((x) => x.laiThu).map((x, i) => <>{i > 0 && ', '}<a class="link" href={u(`/${x.duong}/`)}>VinFast {x.ten}</a></>)}</p>
+      <p>Showroom: {c.diaChi}, {c.thanhPho}. Hotline <a class="link" href={`tel:${c.sdt}`} data-su-kien="Contact">{c.sdtHien}</a>.</p>
+    </article>
+    <aside id="dang-ky" class="theForm"><FormDangKy nhuCau="lai-thu" tieu="Đăng ký lái thử" /></aside>
+  </div>
+</Khung>

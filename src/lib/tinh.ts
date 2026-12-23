@@ -17,6 +17,8 @@ export const anh360 = (bo: string, m: Mau, f: number) => u(`/assets/360/${bo}/${
 export const rong = (b: BoAnh, m: Mau) => ((b.dai / DAI_MAX) * 0.9 / m.tiLe * 100).toFixed(1) + '%';
 export const nenMau = (m: Mau) => (m.noc ? `linear-gradient(${m.noc} 42%,${m.hex} 42%)` : m.hex);
 export const giaTu = (x: Xe) => Math.min(...x.phienBan.map((p) => p.gia));
+/** Số tiền trả trước thấp nhất của mẫu xe, theo tỉ lệ trả trước tối thiểu. */
+export const traTruocTu = (x: Xe, min: number) => (giaTu(x) * (x.traTruocMin || min)) / 100;
 
 /* Giá lăn bánh: cách tính và các khoản phí theo dự toán lăn bánh trên trang VinFast (10/12/2026).
    34 tỉnh, thành sau sáp nhập; Hà Nội và TP.HCM là khu vực 1, phí biển số cao hơn. */
